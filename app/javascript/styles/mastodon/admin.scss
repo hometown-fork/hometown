@@ -1534,6 +1534,7 @@ a.sparkline {
     &__key {
       font-weight: bold;
       padding: 11px 10px;
+      white-space: nowrap;
     }
 
     &__value {
