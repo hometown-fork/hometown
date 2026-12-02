@@ -193,7 +193,6 @@ class ActivityPub::ProcessAccountService < BaseService
     @account.protocol          = :activitypub
     @account.username          = @username
     @account.domain            = @domain
-    @account.private_key       = nil
     @account.suspended_at      = domain_block.created_at if auto_suspend?
     @account.suspension_origin = :local if auto_suspend?
     @account.silenced_at       = domain_block.created_at if auto_silence?
@@ -464,10 +463,8 @@ class ActivityPub::ProcessAccountService < BaseService
   end
 
   def property_values
-    return unless @json['attachment'].is_a?(Array)
-
     as_array(@json['attachment'])
-      .select { |attachment| attachment['type'] == 'PropertyValue' }
+      .select { |attachment| attachment.is_a?(Hash) && attachment['type'] == 'PropertyValue' }
       .take(MAX_PROFILE_FIELDS)
       .map { |attachment| attachment.slice('name', 'value') }
   end

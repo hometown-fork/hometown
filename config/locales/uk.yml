@@ -27,10 +27,8 @@ uk:
     self_follow_error: Ви не можете стежити за власним обліковим записом
   admin:
     account_actions:
-      action: Виконати дію
       already_silenced: Цей обліковий запис вже обмежено.
       already_suspended: Цей обліковий запис вже було призупинено.
-      title: Здійснити модераційну дію над %{acct}
     account_moderation_notes:
       create: Залишити нотатку
       created_msg: Нотатку модератора успішно створено!
@@ -211,11 +209,9 @@ uk:
         disable_2fa_user: Вимкнути 2FA
         disable_custom_emoji: Вимкнути користувацькі емодзі
         disable_relay: Вимкнути реле
-        disable_sign_in_token_auth_user: Вимкнути автентифікацію за допомогою токена е-пошти для користувача
         disable_user: Відключити користувача
         enable_custom_emoji: Увімкнути користувацькі емодзі
         enable_relay: Увімкнути реле
-        enable_sign_in_token_auth_user: Увімкнути автентифікацію за допомогою токена е-пошти для користувача
         enable_user: Активувати користувача
         memorialize_account: Меморіалізувати акаунт
         promote_user: Підвищити користувача
@@ -276,11 +272,9 @@ uk:
         disable_2fa_user_html: "%{name} вимикає двоетапну перевірку для користувача %{target}"
         disable_custom_emoji_html: "%{name} вимикає емодзі %{target}"
         disable_relay_html: "%{name} вимкнув реле %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} вимикає автентифікацію через токен е-пошти для %{target}"
         disable_user_html: "%{name} вимикає вхід для користувача %{target}"
         enable_custom_emoji_html: "%{name} вмикає емодзі %{target}"
         enable_relay_html: "%{name} увімкнув реле %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} вмикає автентифікацію через токен е-пошти для %{target}"
         enable_user_html: "%{name} вмикає вхід для користувача %{target}"
         memorialize_account_html: "%{name} перетворює обліковий запис %{target} на сторінку пам'яті"
         promote_user_html: "%{name} підвищує користувача %{target}"
@@ -506,7 +500,6 @@ uk:
         delete: Видалити
         registrations:
           confirm: Підтвердити
-        save: Зберегти
     follow_recommendations:
       description_html: "<strong>Слідувати рекомендаціям та допомогти новим користувачам швидко знайти цікавий вміст</strong>. Коли користувачі не взаємодіяли з іншими людьми достатньо, щоб сформувати персоналізовані рекомендації, радимо замість цього вказувати ці облікові записи. Вони щоденно переобчислюються з масиву облікових записів з найбільшою кількістю недавніх взаємодій і найбільшою кількістю місцевих підписників розраховується для цієї мови."
       language: Для мови
@@ -628,9 +621,7 @@ uk:
       disable: Вимкнути
       disabled: Вимкнено
       enable: Увімкнути
-      enable_hint: Коли ретрансляцію увімкнено, ваш сервер буде підписаний на усі публічні дописи з цього ретранслятора, та почне посилати до нього свої публічні дописи.
       enabled: Увімкнено
-      inbox_url: URL ретранслятора
       pending: Очікуємо на підтвердження ретранслятором
       save_and_enable: Зберегти та увімкнути
       setup: Налаштування з'єднання з ретранслятором
@@ -651,11 +642,7 @@ uk:
       action_taken_by: Дія виконана
       actions:
         mark_as_sensitive_description_html: Медіа у дописах, на які скаржилися будуть позначені делікатними, а попередження буде записано, щоб допомогти вам підвищити рівень майбутніх порушень того самого облікового запису.
-        other_description_html: Більше опцій керування поведінкою облікового запису і налаштування комунікації з обліковим записом, на який поскаржилися.
         resolve_description_html: Не буде застосовано жодних дій проти облікового запису, на який скаржилися, не буде записано попередження, а скаргу буде закрито.
-        silence_description_html: Обліковий запис буде видно лише тим, хто вже за ним слідкує, або знайде його вручну, що значно обмежує його охоплення. Може завжди бути повернуто. Закриває всі скарги на цей обліковий запис.
-        suspend_description_html: Обліковий запис і весь його вміст будуть недоступними й врешті-решт видалені, і взаємодіяти з ним буде неможливо. Відновлення можливе протягом 30 днів. Закриває всі скарги на цей обліковий запис.
-      actions_description_html: Визначте, які дії слід вжити для розв'язання цієї скарги. Якщо ви оберете каральні дії проти зареєстрованого облікового запису, про них буде надіслано сповіщення електронним листом, крім випадків, коли вибрано категорію <strong>Спам</strong>.
       actions_description_remote_html: Визначте, які дії слід вжити для розв'язання цього звіту. Це вплине тільки на те, як <strong>ваш</strong> сервер з'єднується з цим віддаленим обліковим записом і обробляє його вміст.
       actions_no_posts: Ця скарга не має жодних пов'язаних дописів для видалення
       add_to_report: Додати ще подробиць до скарги
@@ -830,10 +817,8 @@ uk:
         title: Усталено відмовитись від індексації користувачів пошуковими системами
       discovery:
         follow_recommendations: Поради щодо підписок
-        privacy: Конфіденційність
         profile_directory: Каталог профілів
         public_timelines: Публічна стрічка
-        publish_statistics: Публікувати статистику
         title: Виявлення
         trends: Популярні
       domain_blocks:
@@ -852,7 +837,6 @@ uk:
         warning_hint: Радимо використовувати "Обов'язкове затвердження", якщо ви не впевнені, що ваша команда модерації може вчасно обробляти спам та зловмисні реєстрації.
       security:
         authorized_fetch: Вимагати аутентифікацію з федеративних серверів
-        authorized_fetch_hint: Вимога автентифікації від федеративних серверів забезпечує суворіше застосування блокування як на рівні користувача, так і на рівні сервера. Однак це призводить до зниження продуктивності, зменшує охоплення ваших відповідей і може спричинити проблеми сумісності з деякими федеративними сервісами. Крім того, це не завадить зловмисникам отримувати ваші загальнодоступні дописи та облікові записи.
         authorized_fetch_overridden_hint: Наразі ви не можете змінити це налаштування, тому що воно перевизначене змінною середовища.
         federation_authentication: Впровадження автентифікації у федерації
       title: Налаштування сервера
@@ -915,50 +899,6 @@ uk:
       appeal_approved: Оскаржено
       appeal_pending: Оскарження в очікуванні
       appeal_rejected: Апеляцію відхилено
-    system_checks:
-      database_schema_check:
-        message_html: Існують відкладені перенесення бази даних. Запустіть їх, щоб забезпечити очікувану роботу програми
-      elasticsearch_analysis_index_mismatch:
-        message_html: Налаштування індексу Elasticsearch застарілі. Будь ласка, запустіть <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Кластер Elasticsearch нездоровий (червоний статус), функції пошуку недоступні
-      elasticsearch_health_yellow:
-        message_html: Кластер Elasticsearch нездоровий (жовтий статус), можливо, вам потрібно дослідити причину
-      elasticsearch_index_mismatch:
-        message_html: Зіставлення індексів Elasticsearch застаріли. Запустіть <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Дивись документацію
-        message_html: У вашому кластері Elasticsearch більше ніж один вузол, але Mastodon не сконфігуровано на їх застосування.
-      elasticsearch_preset_single_node:
-        action: Дивись документацію
-        message_html: Ваш кластер Elasticsearch має лише один вузол, <code>ES_PRESET</code> слід налаштувати на <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Ваш індекс системи Elasticsearch застарілий через зміну налаштувань. Запустіть <code>tootctl search deploy --reset-chewy</code>, щоб оновити його.
-      elasticsearch_running_check:
-        message_html: Не вдалося під'єднатися до Elasticsearch. Перевірте, чи він запущений або вимкніть повнотекстовий пошук
-      elasticsearch_version_check:
-        message_html: 'Несумісна версія Elasticsear: %{value}'
-        version_comparison: Запущено Elasticsearch %{running_version}, але вимагається %{required_version}
-      rules_check:
-        action: Керування правилами сервера
-        message_html: Ви не визначили будь-які правила сервера.
-      sidekiq_process_check:
-        message_html: Не працює процес Sidekiq для %{value} черги. Перегляньте конфігурації вашого Sidekiq
-      software_version_check:
-        action: Переглянути доступні оновлення
-        message_html: Доступне оновлення Mastodon.
-      software_version_critical_check:
-        action: Переглянути доступні оновлення
-        message_html: Виявлено критичне оновлення Mastodon. Оновіться якнайшвидше.
-      software_version_patch_check:
-        action: Переглянути доступні оновлення
-        message_html: Доступне оновлення Mastodon з виправленням помилок.
-      upload_check_privacy_error:
-        action: Перегляньте подробиці тут
-        message_html: "<strong>Ваш вебсервер неправильно налаштований. Приватність ваших користувачів піддається ризику</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Перегляньте подробиці тут
-        message_html: "<strong>Ваше сховище об'єктів неправильно налаштоване. Приватність ваших користувачів піддається ризику</strong>"
     tags:
       moderation:
         not_trendable: Не трендові
@@ -1031,7 +971,6 @@ uk:
           one: Поширила одна людина за останній тиждень
           other: Поширили %{count} людей за останній тиждень
         title: Популярні посилання
-        usage_comparison: Сьогодні поширено %{today} разів, у порівнянні з %{yesterday} вчора
       not_allowed_to_trend: Не допускається тенденція
       only_allowed: Тільки дозволене
       pending_review: Очікує перевірки
@@ -1078,7 +1017,6 @@ uk:
         trendable: Може зʼявитися серед популярних
         trending_rank: 'Популярність #%{rank}'
         usable: Може бути використано
-        usage_comparison: Сьогодні використано %{today} разів, у порівнянні з %{yesterday} вчора
         used_by_over_week:
           few: Використали %{count} людини за минулий тиждень
           many: Використали %{count} людей за минулий тиждень
@@ -1094,9 +1032,6 @@ uk:
     warning_presets:
       add_new: Додати новий
       delete: Видалити
-      edit_preset: Редагувати шаблон попередження
-      empty: Ви ще не визначили жодних попереджень.
-      title: Попереджувальні пресети
     webhooks:
       add_new: Додати кінцеву точку
       delete: Видалити
@@ -1169,7 +1104,6 @@ uk:
     animations_and_accessibility: Анімація та доступність
     boosting_preferences: Параметри поширення
     boosting_preferences_info_html: "<strong>Підказка:</strong> незалежно від налаштувань, <kbd>Shift</kbd> + <kbd>натиск</kbd> на піктограму %{icon} Поширити призводитиме до негайного поширення."
-    discovery: Виявлення
     localization:
       body: Mastodon перекладено волонтерами.
       guide_link: https://uk.crowdin.com/project/mastodon
@@ -1481,7 +1415,6 @@ uk:
       empty: Порожній CSV-файл
       incompatible_type: Несумісний з обраним типом імпорту
       invalid_csv_file: 'Хибний файл CSV. Помилка: %{error}'
-      over_rows_processing_limit: містить більше ніж %{count} рядків
       too_large: Файл завеликий
     failures: Невдачі
     imported: Імпортовано
@@ -1584,7 +1517,6 @@ uk:
     incoming_migrations_html: Щоб переїхати з іншого облікового запису на цей, ви маєте <a href="%{path}">створити псевдонім облікового запису</a>.
     moved_msg: Ваш обліковий запис зараз перенаправляється до %{acct}. Ваші підписники також будуть переміщені.
     not_redirecting: Наразі ваш обліковий запис не перенаправлений до іншого облікового запису.
-    on_cooldown: Нещодавно ви вже перенесли ваш обліковий запис. Функція переносу стане доступною знову через %{count} днів.
     past_migrations: Попередні міграції
     proceed_with_move: Перемістити підписників
     redirected_msg: Ваш обліковий запис зараз перенаправляється до %{acct}.
@@ -1738,8 +1670,6 @@ uk:
       account: Загальнодоступні дописи від @%{acct}
       tag: 'Загальнодоступні дописи позначені #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Ви перевищили ліміт в %{limit} запланованих дописів на сьогодні
-    over_total_limit: Ви перевищили ліміт в %{limit} запланованих дописів
     too_soon: дата повинна бути в майбутньому
   self_destruct:
     lead_html: На жаль, <strong>%{domain}</strong> остаточно закривається. Якщо у вас є обліковий запис там, ви не зможете продовжити його використання, але ви все ще можете надіслати запит на резервну копію даних.
@@ -2082,5 +2012,4 @@ uk:
     nickname_hint: Введіть псевдонім нового ключа безпеки
     not_enabled: Ви ще не активували WebAuthn
     not_supported: Цей браузер не підтримує ключі безпеки
-    otp_required: Для використання ключів безпеки, спочатку увімкніть двофакторну аутентифікацію.
     registered_on: Зареєстровано %{date}

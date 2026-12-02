@@ -8,6 +8,10 @@ fi:
     hosted_on: Mastodon palvelimella %{domain}
     title: Tietoja
   accounts:
+    api_errors:
+      account_deleted: Tilisi on poistettu
+      account_suspended: Tilisi on jäädytetty
+      pending_confirmation: Tililtäsi puuttuu vahvistettu sähköpostiosoite
     errors:
       cannot_be_added_to_collections: Tätä tiliä ei voi lisätä kokoelmiin.
     followers:
@@ -29,10 +33,11 @@ fi:
     self_follow_error: Oman tilisi seuraaminen ei ole sallittua
   admin:
     account_actions:
-      action: Suorita toimi
       already_silenced: Tätä tiliä on jo rajoitettu.
       already_suspended: Tämä tili on jo jäädytetty.
-      title: Suorita moderointitoimi käyttäjälle %{acct}
+      notification_title: Käyttäjän ilmoitus ja viesti
+      text_box_title: Tämän toimen seuraukset
+      title: 'Suorita moderointitoimi käyttäjälle @%{acct}:'
     account_moderation_notes:
       create: Jätä muistiinpano
       created_msg: Moderointimuistiinpanon luonti onnistui!
@@ -73,6 +78,10 @@ fi:
       disable_sign_in_token_auth: Poista sähköpostitunnuksella todennus käytöstä
       disable_two_factor_authentication: Poista kaksivaiheinen todennus käytöstä
       disabled: Jäädytetty
+      discoverable:
+        disabled: Tekijä ei ole valinnut olevansa löydettävissä
+        enabled: Tekijä on valinnut olevansa löydettävissä
+        title: Löydettävissä
       display_name: Näyttönimi
       domain: Verkkotunnus
       edit: Muokkaa
@@ -83,6 +92,12 @@ fi:
       enable_sign_in_token_auth: Ota sähköpostitunnuksella todennus käyttöön
       enabled: Käytössä
       enabled_msg: Käyttäjän %{username} tilin jäädytys kumottiin onnistuneesti
+      follow_recommendations:
+        allowed: Sallittu
+        suppress: Hylkää seurantasuositus
+        suppressed: Hylätty
+        title: Seurantasuositukset
+        unsuppress: Palauta seurantasuositus
       followers: Seuraajat
       follows: Seurattavat
       header: Otsakekuva
@@ -128,6 +143,7 @@ fi:
       push_subscription_expires: PuSH-tilaus vanhenee
       redownload: Päivitä profiili
       redownloaded_msg: Käyttäjän %{username} profiili päivitettiin alkuperästä onnistuneesti
+      registration_app: Rekisteröitymis­sovellus
       reject: Hylkää
       rejected_msg: Käyttäjän %{username} rekisteröitymishakemus hylättiin
       remote_suspension_irreversible: Tämän tilin tiedot on poistettu peruuttamattomasti.
@@ -167,6 +183,12 @@ fi:
       suspension_irreversible: Tämän tilin tiedot on poistettu peruuttamattomasti. Voit kumota tilin jäädytyksen, jolloin siitä tulee käyttökelpoinen, mutta toiminto ei palauta sillä aiemmin olleita tietoja.
       suspension_reversible_hint_html: Tili on jäädytetty, ja tiedot poistetaan kokonaan %{date}. Siihen asti tili voidaan palauttaa ongelmitta. Jos haluat poistaa kaikki tilin tiedot heti, onnistuu se alta.
       title: Tilit
+      trends:
+        allow: Salli
+        allowed: Sallittu
+        disallow: Kiellä
+        disallowed: Kielletty
+        title: Suositut julkaisut
       unblock_email: Kumoa sähköpostiosoitteen esto
       unblocked_email_msg: Käyttäjän %{username} sähköpostiosoitteen esto kumottiin
       unconfirmed_email: Vahvistamaton sähköpostiosoite
@@ -205,6 +227,7 @@ fi:
         destroy_account: Poista tilin tiedot
         destroy_announcement: Poista tiedote
         destroy_canonical_email_block: Poista sähköpostiosoitteen esto
+        destroy_collection: Poista kokoelma
         destroy_custom_emoji: Poista mukautettu emoji
         destroy_domain_allow: Poista verkkotunnuksen salliminen
         destroy_domain_block: Poista verkkotunnuksen esto
@@ -219,11 +242,11 @@ fi:
         disable_2fa_user: Poista kaksivaiheinen todennus käytöstä
         disable_custom_emoji: Poista mukautettu emoji käytöstä
         disable_relay: Poista välittäjä käytöstä
-        disable_sign_in_token_auth_user: Poista sähköpostitunnuksella todennus käytöstä käyttäjältä
+        disable_sign_in_token_user: Poista sähköpostitunnuksella todennus käytöstä
         disable_user: Poista tili käytöstä
         enable_custom_emoji: Ota mukautettu emoji käyttöön
         enable_relay: Ota välittäjä käyttöön
-        enable_sign_in_token_auth_user: Ota sähköpostitunnuksella todennus käyttöön käyttäjälle
+        enable_sign_in_token_user: Ota sähköpostitunnuksella todennus käyttöön
         enable_user: Ota tili käyttöön
         memorialize_account: Muuta muistotiliksi
         promote_user: Ylennä käyttäjä
@@ -231,6 +254,7 @@ fi:
         reject_appeal: Hylkää valitus
         reject_user: Hylkää käyttäjä
         remove_avatar_user: Poista profiilikuva
+        remove_header_user: Poista otsake
         reopen_report: Avaa raportti uudelleen
         resend_user: Lähetä vahvistusviesti uudelleen
         reset_password_user: Palauta salasana
@@ -244,11 +268,13 @@ fi:
         unsilence_account: Kumoa tilin rajoitus
         unsuspend_account: Kumoa tilin jäädytys
         update_announcement: Päivitä tiedote
+        update_collection: Päivitä kokoelma
         update_custom_emoji: Päivitä mukautettu emoji
         update_domain_block: Päivitä verkkotunnuksen esto
         update_ip_block: Päivitä IP-⁠sääntö
         update_report: Päivitä raportti
         update_status: Päivitä julkaisu
+        update_tag: Päivitä aihetunniste
         update_user_role: Päivitä rooli
         update_username_block: Päivitä käyttäjänimisääntö
       actions:
@@ -266,6 +292,7 @@ fi:
         create_domain_block_html: "%{name} esti verkkotunnuksen %{target}"
         create_email_domain_block_html: "%{name} esti sähköpostiverkkotunnuksen %{target}"
         create_ip_block_html: "%{name} loi säännön IP-⁠osoitteelle %{target}"
+        create_moderation_subscription_html: "%{name} loi moderointitilauksen %{target}"
         create_relay_html: "%{name} loi välittäjän %{target}"
         create_unavailable_domain_html: "%{name} pysäytti toimituksen verkkotunnukseen %{target}"
         create_user_role_html: "%{name} loi roolin %{target}"
@@ -281,6 +308,7 @@ fi:
         destroy_email_domain_block_html: "%{name} kumosi sähköpostiverkkotunnuksen %{target} eston"
         destroy_instance_html: "%{name} tyhjensi verkkotunnuksen %{target}"
         destroy_ip_block_html: "%{name} poisti säännön IP-⁠osoitteelta %{target}"
+        destroy_moderation_subscription_html: "%{name} poisti moderointitilauksen %{target}"
         destroy_relay_html: "%{name} poisti välittäjän %{target}"
         destroy_status_html: "%{name} poisti käyttäjän %{target} julkaisun"
         destroy_unavailable_domain_html: "%{name} jatkoi toimitusta verkkotunnukseen %{target}"
@@ -289,11 +317,11 @@ fi:
         disable_2fa_user_html: "%{name} poisti käyttäjältä %{target} vaatimuksen kaksivaiheiseen todentamiseen"
         disable_custom_emoji_html: "%{name} poisti emojin %{target} käytöstä"
         disable_relay_html: "%{name} poisti välittäjän %{target} käytöstä"
-        disable_sign_in_token_auth_user_html: "%{name} poisti sähköpostitunnuksella todennuksen käytöstä käyttäjältä %{target}"
+        disable_sign_in_token_user_html: "%{name} poisti sähköpostitunnuksella todennuksen käytöstä käyttäjältä %{target}"
         disable_user_html: "%{name} poisti kirjautumisen käytöstä käyttäjältä %{target}"
         enable_custom_emoji_html: "%{name} otti emojin %{target} käyttöön"
         enable_relay_html: "%{name} otti välittäjän %{target} käyttöön"
-        enable_sign_in_token_auth_user_html: "%{name} otti sähköpostitunnuksella todennuksen käyttöön käyttäjälle %{target}"
+        enable_sign_in_token_user_html: "%{name} otti sähköpostitunnuksella todennuksen käyttöön käyttäjälle %{target}"
         enable_user_html: "%{name} otti kirjautumisen käyttöön käyttäjälle %{target}"
         listable_tag_html: voidaan ehdottaa
         memorialize_account_html: "%{name} muutti käyttäjän %{target} tilin muistosivuksi"
@@ -305,6 +333,7 @@ fi:
         reject_appeal_html: "%{name} hylkäsi käyttäjän %{target} valituksen moderointipäätöksestä"
         reject_user_html: "%{name} hylkäsi käyttäjän %{target} rekisteröitymisen"
         remove_avatar_user_html: "%{name} poisti käyttäjän %{target} profiilikuvan"
+        remove_header_user_html: "%{name} poisti käyttäjän %{target} otsakkeen"
         reopen_report_html: "%{name} avasi raportin %{target} uudelleen"
         resend_user_html: "%{name} lähetti vahvistussähköpostiviestin uudelleen käyttäjälle %{target}"
         reset_password_user_html: "%{name} palautti käyttäjän %{target} salasanan"
@@ -329,10 +358,18 @@ fi:
         update_user_role_html: "%{name} muutti roolia %{target}"
         update_username_block_html: "%{name} päivitti säännön käyttäjänimille, joihin sisältyy %{target}"
         usable_tag_html: voidaan käyttää;
+      automated_actions:
+        create_domain_allow_html: Salli automaattisesti federoinnin verkkotunnuksen %{target} kanssa
+        create_domain_block_html: Esti automaattisesti verkkotunnuksen %{target}
+        destroy_domain_allow_html: Kielsi automaattisesti federoinnin verkkotunnuksen %{target} kanssa
+        destroy_domain_block_html: Kumosi automaattisesti verkkotunnuksen %{target} eston
+        update_domain_block_html: Päivitti automaattisesti verkkotunnuksen %{target} eston
       deleted_account: poisti tilin
+      deleted_suggestion: poistettu moderointitilaus
       empty: Lokeja ei löytynyt.
       filter_by_action: Suodata toimen mukaan
       filter_by_user: Suodata käyttäjän mukaan
+      suggested_by_html: Tointa ehdottanut %{subscription}
       title: Tarkastusloki
       unavailable_instance: "(verkkotunnus ei saatavilla)"
     announcements:
@@ -421,6 +458,9 @@ fi:
       pending_reports_html:
         one: "<strong>%{count}</strong> odottava raportti"
         other: "<strong>%{count}</strong> odottavaa raporttia"
+      pending_server_checks_html:
+        one: Palvelimella on <strong>%{count}</strong> odottava ongelma. Siirry <a href="%{url}">Palvelimen kunto -⁠sivulle</a>, jos haluat lisätietoja.
+        other: Palvelimella on <strong>%{count}</strong> odottavaa ongelmaa. Siirry <a href="%{url}">Palvelimen kunto -⁠sivulle</a>, jos haluat lisätietoja.
       pending_tags_html:
         one: "<strong>%{count}</strong> odottava aihetunniste"
         other: "<strong>%{count}</strong> odottavaa aihetunnistetta"
@@ -448,6 +488,8 @@ fi:
       undo: Kiellä federointi tämän verkkotunnuksen kanssa
     domain_blocks:
       add_new: Lisää uusi verkkotunnuksen esto
+      confirm_downgrade:
+        cancel: Peruuta
       confirm_suspension:
         cancel: Peruuta
         confirm: Jäädytä
@@ -605,6 +647,11 @@ fi:
         title: Tuo verkkotunnusten estoja
       no_file: Yhtäkään tiedostoa ei ole valittu
     fasp:
+      capabilities:
+        activation_msg: Kyvykkyys otettu onnistuneesti käyttöön.
+        deactivation_msg: Kyvykkyys poistettu onnistuneesti käytöstä.
+        disable: Poista käytöstä
+        enable: Ota käyttöön
       debug:
         callbacks:
           created_at: Luotu
@@ -616,6 +663,7 @@ fi:
         active: Käytössä
         base_url: Perus-URL
         callback: Takaisinkutsu
+        capabilities: Kyvykkyydet
         delete: Poista
         edit: Muokkaa palveluntarjoajaa
         finish_registration: Viimeistele rekisteröinti
@@ -628,8 +676,6 @@ fi:
           description: Vastaanotit rekisteröintymisen FASP-palvelusta. Hylkää rekisteröintyminen, jos et aloittanut sitä. Jos aloitit sen, vertaile huolellisesti nimeä ja avaimen sormenjälkeä ennen kuin hyväksyt rekisteröintymisen.
           reject: Hylkää
           title: Vahvista FASP-rekisteröinti
-        save: Tallenna
-        select_capabilities: Valitse kyvykkyydet
         sign_in: Kirjaudu sisään
         status: Tila
         title: Fediversumin tukitoimintojen tarjoajat
@@ -666,6 +712,7 @@ fi:
         comment: Sisäinen muistiinpano
         description_html: Voit määritellä sisältökäytännöt, joita sovelletaan kaikkiin tämän verkkotunnuksen ja sen aliverkkotunnusten tileihin.
         limited_federation_mode_description_html: Voit valita sallitaanko federointi tällä verkkotunnuksella.
+        moderation_subscription: Moderointitilaus
         policies:
           reject_media: Hylkää media
           reject_reports: Hylkää raportit
@@ -740,12 +787,72 @@ fi:
         '31556952': 1 vuosi
         '86400': 1 päivä
         '94670856': 3 vuotta
+      format_error: Käytä kokonaista IP-osoitetta tai CIDR-lohkoa.
       new:
         title: Luo uusi IP-⁠sääntö
       no_ip_block_selected: IP-sääntöjä ei muutettu, koska yhtään ei ollut valittuna
       reset: Palauta
       search: Hae
       title: IP-säännöt
+    moderation_subscriptions:
+      add_new: Lisää tilaus
+      advisory_action: 'Toimi: %{action}'
+      advisory_actions:
+        accept: salli
+        limit: rajoita
+        reject: jäädytä
+      apply_conditions:
+        always: Aina
+        never: Ei koskaan
+        safely: Vain jos se ei katkaise suhteita
+      delete: Poista
+      last_synced_at: Synkronoitu viimeksi
+      list_action: Tilauksen tyyppi
+      list_actions:
+        accept: Sallittujen luettelo
+        default: Sekalainen (salli ja estä)
+        reject: Estoluettelo
+      list_actions_hint:
+        accept: Kohteita, joille ei ole määritetty tointa, käsitellään sallittuina. Estot ohitetaan.
+        reject: Kohteita, joille ei ole määritetty tointa, käsitellään estoina. Sallimiset ohitetaan.
+      list_actions_short:
+        accept: Sallittujen luettelo
+        default: Sekalainen
+        reject: Estoluettelo
+      name: Nimi
+      new:
+        create: Tilaa
+        title: Uusi moderointitilaus
+      show:
+        delete_confirm: Haluatko varmasti poistaa tämän moderointitilauksen?
+        edit: Muokkaa tilausta
+        title: 'Moderointitilaus: %{name}'
+      tabs:
+        logs: Lokit
+        subscriptions: Tilaukset
+        suggestions: Ehdotukset
+      title: Moderointitilaukset
+      type: Tyyppi
+      types:
+        csv_list: CSV-luettelo
+      url: URL-osoite
+    moderation_subscriptions_logs:
+      title: Moderointitilausten lokit
+    moderation_suggestions:
+      actions:
+        accept: Salli
+        limit: Rajoita
+        reject: Jäädytä
+      apply_accept: Salli
+      apply_limit: Rajoita
+      apply_reject: Jäädytä
+      current_states:
+        accept: nyt sallittu
+        limit: nyt rajoitettu
+        reject: nyt jäädytetty
+      dismiss: Hylkää ehdotukset
+      suggested_from_html: Ehdottanut %{link}
+      title: Moderointiehdotukset
     relationships:
       title: Tilin %{acct} seurantasuhteet
     relays:
@@ -755,9 +862,7 @@ fi:
       disable: Poista käytöstä
       disabled: Poissa käytöstä
       enable: Ota käyttöön
-      enable_hint: Kun tämä on otettu käyttöön, palvelimesi tilaa välittäjältä kaikki sen välittämät julkiset julkaisut ja alkaa lähettää omansa sille.
       enabled: Käytössä
-      inbox_url: Välittäjän URL-⁠osoite
       pending: Odotetaan välittäjän hyväksyntää
       save_and_enable: Tallenna ja ota käyttöön
       setup: Määritä yhteys välittäjään
@@ -777,11 +882,8 @@ fi:
       actions:
         delete_description_html: Raportoidut julkaisut ja/tai kokoelmat poistetaan ja kirjataan varoitus, joka auttaa suhtautumaan vakavammin saman tilin tuleviin rikkomuksiin.
         mark_as_sensitive_description_html: Raportoitujen julkaisujen media merkitään arkaluonteiseksi ja kirjataan varoitus, joka auttaa suhtautumaan vakavammin saman tilin tuleviin rikkomuksiin.
-        other_description_html: Katso lisää vaihtoehtoja tilin käytöksen hallitsemiseksi ja raportoidulle tilille kohdistuvan viestinnän mukauttamiseksi.
         resolve_description_html: Ilmoitettua tiliä kohtaan ei ryhdytä toimiin, varoitusta ei kirjata ja raportti suljetaan.
-        silence_description_html: Tili näkyy vain niille, jotka jo seuraavat sitä tai etsivät sen manuaalisesti, mikä rajoittaa merkittävästi sen tavoitettavuutta. Voidaan perua milloin vain. Sulkee kaikki tiliin kohdistuvat raportit.
-        suspend_description_html: Tili ja mikään sen sisältö eivät ole käytettävissä, ja lopulta ne poistetaan ja vuorovaikutus tilin kanssa on mahdotonta. Peruttavissa 30 päivän ajan. Sulkee kaikki tiliin kohdistuvat raportit.
-      actions_description_html: Päätä, mihin toimiin ryhdyt tämän raportin ratkaisemiseksi. Jos ryhdyt rangaistustoimeen raportoitua tiliä kohtaan, hänelle lähetetään sähköpostitse ilmoitus asiasta, paitsi jos valittuna on <strong>Roskaposti</strong>-luokka.
+        warn_description_html: Käytä tätä lähettääksesi varoitus käyttäjälle aiheuttamatta muita toimia.
       actions_description_remote_html: Päätä, mihin toimiin ryhdyt tämän raportin ratkaisemiseksi. Tämä vaikuttaa vain siihen, miten <strong>sinun</strong> palvelimesi viestii tämän etätilin kanssa ja käsittelee sen sisältöä.
       actions_no_posts: Tähän raporttiin ei liity poistettavia julkaisuja
       add_to_report: Lisää raporttiin
@@ -835,21 +937,27 @@ fi:
       statuses_description_html: Loukkaava sisältö mainitaan raportoidun tilin yhteydessä
       summary:
         action_preambles:
-          delete_html: 'Olet aikeissa <strong>poistaa</strong> käyttäjän <strong>@%{acct}</strong> julkaisuja. Tästä seuraa:'
-          mark_as_sensitive_html: 'Olet aikeissa <strong>merkitä</strong> käyttäjän <strong>@%{acct}</strong> julkaisuja <strong>arkaluonteisiksi</strong>. Tästä seuraa:'
-          silence_html: 'Olet aikeissa <strong>rajoittaa</strong> käyttäjän <strong>@%{acct}</strong> tiliä. Tästä seuraa:'
-          suspend_html: 'Olet aikeissa <strong>jäädyttää</strong> käyttäjän <strong>@%{acct}</strong> tilin. Tästä seuraa:'
+          delete_html: Olet aikeissa <strong>poistaa</strong> käyttäjän <strong>@%{acct}</strong> julkaisuja. Tämä
+          disable_html: Olet aikeissa <strong>jäädyttää</strong> käyttäjän <strong>@%{acct}</strong> tilin. Tämä
+          mark_as_sensitive_html: Olet aikeissa <strong>merkitä</strong> käyttäjän <strong>@%{acct}</strong> julkaisuja <strong>arkaluonteisiksi</strong>. Tämä
+          none_html: Olet aikeissa <strong>varoittaa</strong> käyttäjää <strong>@%{acct}</strong>. Tämä
+          sensitive_html: Olet aikeissa <strong>merkitä</strong> käyttäjän <strong>@%{acct}</strong> tilin <strong>arkaluonteiseksi</strong>. Tämä
+          silence_html: Olet aikeissa <strong>rajoittaa</strong> käyttäjän <strong>@%{acct}</strong> tiliä. Tämä
+          suspend_html: Olet aikeissa <strong>jäädyttää</strong> käyttäjän <strong>@%{acct}</strong> tilin. Tämä
         actions:
-          delete_html: Poista loukkaavat julkaisut
-          mark_as_sensitive_html: Merkitse loukkaavien julkaisujen media arkaluonteiseksi
-          silence_html: Rajoita merkittävästi käyttäjän <strong>@%{acct}</strong> tavoitettavuutta tekemällä profiilista ja sen sisällöstä näkyviä vain niille, jotka jo seuraavat tiliä tai etsivät sen manuaalisesti
-          suspend_html: Jäädytä <strong>@%{acct}</strong>, jolloin hänen profiilinsa ja sisältönsä ei ole käytettävissä ja hänen kanssaan on mahdotonta olla vuorovaikutuksessa
-        close_report: Merkitse raportti nro %{id} ratkaistuksi
-        close_reports_html: Merkitse <strong>kaikki</strong> käyttäjään <strong>@%{acct}</strong> kohdistuvat raportit ratkaistuiksi
-        delete_data_html: Poista käyttäjän <strong>@%{acct}</strong> profiili ja sen sisältö 30 päivän kuluttua, ellei jäädytystä sillä välin kumota
+          delete_html: poistaa loukkaavat julkaisut
+          disable_html: estää käyttäjää käyttämästä tiliään mutta ei poista eikä piilota sen sisältöä
+          mark_as_sensitive_html: merkitsee loukkaavien julkaisujen median arkaluonteiseksi
+          none_html: lähettää käyttäjälle varoituksen aiheuttamatta muita toimia
+          sensitive_html: pakottaa kaikki tämän käyttäjän mediatiedostot arkaluonteisiksi
+          silence_html: rajoitaa merkittävästi käyttäjän <strong>@%{acct}</strong> tavoitettavuutta tekemällä profiilista ja sen sisällöstä näkyviä vain niille, jotka jo seuraavat tiliä tai etsivät sen manuaalisesti
+          suspend_html: jäädyttää tilin <strong>@%{acct}</strong>, jolloin käyttäjän profiili ja sisältö ei ole käytettävissä ja hänen kanssaan on mahdotonta olla vuorovaikutuksessa
+        close_report: merkitsee raportin nro %{id} ratkaistuksi
+        close_reports_html: merkitsee <strong>kaikki</strong> käyttäjään <strong>@%{acct}</strong> kohdistuvat raportit ratkaistuiksi
+        delete_data_html: poistaa käyttäjän <strong>@%{acct}</strong> profiilin ja sen sisällön 30 päivän kuluttua, ellei jäädytystä sillä välin kumota
         preview_preamble_html: "<strong>@%{acct}</strong> saa varoituksen, jonka sisältö on seuraava:"
-        record_strike_html: Kirjaa käyttäjään <strong>@%{acct}</strong> kohdistuva varoitus, joka auttaa suhtautumaan vakavammin tämän tilin tuleviin rikkomuksiin
-        send_email_html: Lähetä käyttäjälle <strong>@%{acct}</strong> varoitus sähköpostitse
+        record_strike_html: kirjaa käyttäjään <strong>@%{acct}</strong> kohdistuvan varoituksen, joka auttaa suhtautumaan vakavammin tämän tilin tuleviin rikkomuksiin
+        send_email_html: lähettää käyttäjälle <strong>@%{acct}</strong> varoituksen sähköpostitse
         warning_placeholder: Valinnaiset lisäperustelut moderointitoimelle.
       target_origin: Raportoidun tilin alkuperä
       title: Raportit
@@ -940,6 +1048,77 @@ fi:
       translation: Käännös
       translations: Käännökset
       translations_explanation: Voit halutessasi lisätä säännöille käännöksiä. Jos käännettyä versiota ei ole saatavilla, näytetään oletusarvo. Varmista aina, että tarjoamasi käännös on linjassa oletusarvon kanssa.
+    server_checks:
+      categories:
+        completed:
+          title: Valmiit
+        critical:
+          title: Kriittiset
+        error:
+          title: Virheet
+        ignored:
+          title: Ohitetut
+        suggestion:
+          title: Ehdotukset
+        unprocessed:
+          title: Käsittelemättömät
+        warning:
+          title: Varoitukset
+      checks:
+        database_schema:
+          running:
+            title: Palvelimesi tarkistaa tietokantakaaviota
+          unprocessed:
+            title: Palvelin ei ole vielä tarkistanut tietokakaaviota
+        elastic_search:
+          ok:
+            title: Elasticsearch on määritetty ongelmitta
+          pending:
+            lead:
+              cluster_health_red_html: Elasticsearch-klusteri on vikatilassa (punainen tila), joten hakuominaisuudet eivät ole käytettävissä
+              cluster_health_yellow_html: Elasticsearch-klusteri on vikatilassa (keltainen tila), joten suosittelemme tutkimaan syyn
+          running:
+            title: Palvelin tarkistaa Elasticsearch-määritystä
+          unprocessed:
+            title: Palvelin ei ole vielä tarkistanut Elasticsearch-määritystä
+        media_privacy:
+          pending:
+            lead:
+              upload_check_privacy_error_html: Verkkopalvelimesi on määritetty väärin
+              upload_check_privacy_error_object_storage_html: Oliotallennustila on määritetty väärin
+        rules:
+          ok:
+            title: Palvelimen säännöt on asetettu
+          pending:
+            title: Määritä palvelimen säännöt
+          running:
+            title: Palvelin tarkistaa sääntöjäsi
+        sidekiq_process:
+          ok:
+            title: Sidekiq on määritetty ongelmitta
+          pending:
+            title: Tarkista Sidekiq-määrityksesi
+          running:
+            title: Palvelin tarkistaa Sidekiq-määritystä
+          unprocessed:
+            title: Palvelin ei ole vielä tarkistanut Sidekiq-määritystä
+        software_version:
+          ok:
+            title: Mastodon-palvelimesi on ajan tasalla
+          pending:
+            title: Päivitä Mastodon-palvelimesi
+          unprocessed:
+            title: Palvelin ei ole vielä tarkistanut ohjelmistopäivityksiä
+      ignore:
+        label: Ohita
+      lead: Suosituksia, joilla pidät palvelimesi turvallisena, vastaanottavaisena ja tehokkaana.
+      recommendations:
+        title: Suositukset
+      restore:
+        label: Palauta
+      setup:
+        label: Määritä
+      title: Palvelimen kunto
     settings:
       about:
         manage_rules: Hallitse palvelimen sääntöjä
@@ -968,10 +1147,8 @@ fi:
       discovery:
         follow_recommendations: Seurantasuositukset
         preamble: Mielenkiintoisen sisällön esille tuominen on keskeistä perehdyttäessä uusia käyttäjiä, jotka eivät ehkä tunne ketään Mastodonissa. Hallitse, miten eri löydettävyysominaisuudet toimivat palvelimellasi.
-        privacy: Yksityisyys
         profile_directory: Profiilihakemisto
         public_timelines: Julkiset aikajanat
-        publish_statistics: Julkaise tilastoja
         title: Löydettävyys
         trends: Trendit
         wrapstodon: Wrapstodon
@@ -979,6 +1156,12 @@ fi:
         all: Kaikille
         disabled: Ei kellekään
         users: Kirjautuneille paikallisille käyttäjille
+      external:
+        directory: Palvelinhakemisto
+        preamble: Määritä, kuinka paljon tietoja palvelimestasi jaetaan muiden palvelujen kanssa ja kuinka löydettävä palvelimesi pitäisi olla.
+        privacy: Yksityisyys
+        publish_statistics: Julkaise tilastoja
+        title: Ulkoinen löydettävyys
       feed_access:
         modes:
           authenticated: Vain todennetut käyttäjät
@@ -1007,7 +1190,11 @@ fi:
         warning_hint: Suosittelemme käyttämään asetusta ”Rekisteröityminen vaatii hyväksynnän”, ellet ole varma siitä, että moderaattorit ovat valmiina käsittelemään roskapostia ja haittarekisteröitymisiä oikea-aikaisesti.
       security:
         authorized_fetch: Vaadi todennus federoivilta palvelimilta
-        authorized_fetch_hint: Todennuksen vaatiminen federoivilta palvelimilta mahdollistaa sekä käyttäjä- että palvelintason estojen tiukemman valvonnan. Tämä tapahtuu kuitenkin suorituskyvyn kustannuksella, vähentää vastauksiesi tavoittavuutta ja voi aiheuttaa yhteensopivuusongelmia joidenkin federoivien palvelujen kanssa. Tämä ei myöskään estä asialleen omistautuneita toimijoita hakemasta julkisia julkaisujasi ja tilejäsi.
+        authorized_fetch_hint: Päätä, milloin etäpalvelinten on todennuttava, kun ne hakevat sisältöä tältä palvelimelta.
+        authorized_fetch_modes:
+          actors: Profiileille ja yksityiselle sisällölle
+          all: Kaikille pyynnöille
+          none: Vain yksityiselle sisällölle
         authorized_fetch_overridden_hint: Et voi tällä hetkellä muuttaa tätä asetusta, koska se on ohitettu ympäristömuuttujalla.
         federation_authentication: Federoinnin todennuksen valvonta
       title: Palvelimen asetukset
@@ -1076,50 +1263,6 @@ fi:
       appeal_approved: Valittanut
       appeal_pending: Valitus vireillä
       appeal_rejected: Valitus hylätty
-    system_checks:
-      database_schema_check:
-        message_html: Tietokannan siirto on vireillä. Suorita ne varmistaaksesi, että sovellus toimii odotetulla tavalla
-      elasticsearch_analysis_index_mismatch:
-        message_html: Elasticsearch-indeksin analysaattoriasetukset ovat vanhentuneet. Suorita <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Elasticsearch-klusteri on vikatilassa (punainen tila), joten hakuominaisuudet eivät ole käytettävissä
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch-klusteri on vikatilassa (keltainen tila), joten suosittelemme tutkimaan syyn
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch-indeksin sidokset ovat vanhentuneet. Suorita <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Katso käyttöohjeet
-        message_html: Elasticsearch-klusterissa on useampi kuin yksi solmu, mutta Mastodonia ei ole määritetty käyttämään niitä.
-      elasticsearch_preset_single_node:
-        action: Katso käyttöohjeet
-        message_html: Elasticsearch-klusterissa on vain yksi solmu. <code>ES_PRESET</code> tulisi asettaa arvoon <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Elasticsearch-järjestelmäindeksi on vanhentunut asetusmuutoksen vuoksi. Suorita <code>tootctl search deploy --reset-chewy</code> päivittääksesi sen.
-      elasticsearch_running_check:
-        message_html: Elasticsearchiin ei saatu yhteyttä. Tarkista, että se on käynnissä, tai poista kokotekstihaku käytöstä
-      elasticsearch_version_check:
-        message_html: 'Yhteensopimaton Elasticsearch-versio: %{value}'
-        version_comparison: Käynnissä on Elasticsearch %{running_version}, kun vaaditaan %{required_version}
-      rules_check:
-        action: Hallitse palvelimen sääntöjä
-        message_html: Et ole määritellyt palvelimen sääntöjä lainkaan.
-      sidekiq_process_check:
-        message_html: Ei ole Sidekiq-prosessia käynnissä jonossa %{value}. Tarkista Sidekiq-asetukset
-      software_version_check:
-        action: Näytä saatavilla olevat päivitykset
-        message_html: Saatavilla on Mastodon-päivitys.
-      software_version_critical_check:
-        action: Näytä saatavilla olevat päivitykset
-        message_html: Kriittinen Mastodon-päivitys on saatavilla. Tee päivitys mahdollisimman ripeästi.
-      software_version_patch_check:
-        action: Näytä saatavilla olevat päivitykset
-        message_html: Mastodonin virhekorjauspäivitys on saatavilla.
-      upload_check_privacy_error:
-        action: Katso lisätietoja täältä
-        message_html: "<strong>Verkkopalvelimesi on määritetty väärin. Käyttäjiesi tietosuoja on vaarassa.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Katso lisätietoja täältä
-        message_html: "<strong>Oliovarastosi on määritetty virheellisesti. Käyttäjiesi tietosuoja on vaarassa.</strong>"
     tags:
       moderation:
         not_trendable: Ei trendattava
@@ -1194,7 +1337,9 @@ fi:
           one: Jakanut yksi käyttäjä viimeisen viikon aikana
           other: Jakanut %{count} käyttäjää viimeisen viikon aikana
         title: Suositut linkit
-        usage_comparison: Jaettu tänään %{today} kertaa verrattuna eilisen %{yesterday} kertaan
+        usage_comparison:
+          one: Jaettu tänään %{count} kerran verrattuna eilisen %{yesterday} kertaan
+          other: Jaettu tänään %{count} kertaa verrattuna eilisen %{yesterday} kertaan
       not_allowed_to_trend: Ei saa trendata
       only_allowed: Vain sallittu
       pending_review: Odottaa tarkastusta
@@ -1239,7 +1384,9 @@ fi:
         trendable: Voi näkyä trendeissä
         trending_rank: Suosittu, sijalla %{rank}
         usable: Voi käyttää
-        usage_comparison: Käytetty tänään %{today} kertaa, verrattuna elisen %{yesterday} kertaan
+        usage_comparison:
+          one: Käytetty tänään %{count} kerran verrattuna eilisen %{yesterday} kertaan
+          other: Käytetty tänään %{count} kertaa verrattuna eilisen %{yesterday} kertaan
         used_by_over_week:
           one: Käyttänyt yksi käyttäjä viimeisen viikon aikana
           other: Käyttänyt %{count} käyttäjää viimeisen viikon aikana
@@ -1268,9 +1415,13 @@ fi:
     warning_presets:
       add_new: Lisää uusi
       delete: Poista
-      edit_preset: Muokkaa varoituspohjaa
-      empty: Et ole vielä määrittänyt yhtäkään varoitusten esiasetusta.
-      title: Varoituspohjat
+      dropdown:
+        delete: Poista
+        mark_as_sensitive: Merkitse arkaluonteiseksi
+      edit_preset: Muokkaa valmista vastausta
+      empty: Et ole vielä määrittänyt yhtäkään valmista vastausta.
+      navigation_title: Valmiit vastaukset
+      title: Moderoinnin valmiit vastaukset
     webhooks:
       add_new: Lisää päätepiste
       delete: Poista
@@ -1319,6 +1470,8 @@ fi:
     new_critical_software_updates:
       body: Mastodonin uusia kriittisen tärkeitä versioita on julkaistu, joten saatat haluta päivittää niin pian kuin mahdollista!
       subject: Palvelimelle %{instance} on saatavilla kriittisiä Mastodon-päivityksiä!
+    new_moderation_suggestions:
+      subject: Uusia moderointiehdotuksia on saatavilla palvelimella %{instance}!
     new_pending_account:
       body: Uuden tilin tiedot ovat alla. Voit hyväksyä tai hylätä tämän hakemuksen.
       subject: Uusi tili tarkastettavana palvelimella %{instance} (%{username})
@@ -1350,7 +1503,6 @@ fi:
     animations_and_accessibility: Animaatiot ja saavutettavuus
     boosting_preferences: Tehostusasetukset
     boosting_preferences_info_html: "<strong>Vinkki:</strong> Asetuksista riippumatta <kbd>Vaihto</kbd> + <kbd>napsautus</kbd> %{icon} Tehosta-kuvakkeeseen tehostaa välittömästi."
-    discovery: Löydettävyys
     localization:
       body: Mastodonin ovat kääntäneet vapaaehtoiset.
       guide_link: https://crowdin.com/project/mastodon
@@ -1430,11 +1582,14 @@ fi:
     security: Turvallisuus
     set_new_password: Aseta uusi salasana
     setup:
+      correct_email: Korjaa osoite
       email_below_hint_html: Tarkista roskapostikansiosi tai pyydä uusi viesti. Voit korjata sähköpostiosoitteesi tarvittaessa.
       email_settings_hint_html: Jotta voit aloittaa Mastodonin käytön, napsauta linkkiä, jonka lähetimme osoitteeseen %{email}. Odotamme täällä.
       link_not_received: Etkö saanut linkkiä?
       new_confirmation_instructions_sent: Saat pian uuden vahvistuslinkin sisältävän sähköpostiviestin!
       title: Tarkista sähköpostilaatikkosi
+      wrong_email: Väärä sähköpostiosoite?
+      wrong_email_below_hint_html: Älä panikoi! Voit korjata sähköpostiosoitteesi alla.
     sign_in:
       preamble_html: Kirjaudu <strong>%{domain}</strong>-tunnuksellasi. Jos tilisi on eri palvelimella, et voi kirjautua tässä.
       title: Kirjaudu palvelimelle %{domain}
@@ -1471,6 +1626,12 @@ fi:
     auto: Automaattinen
     dark: Tumma
     light: Vaalea
+  color_theme:
+    cyan: Turkoosi
+    indigo: Indigonsininen
+    lime: Limetinvihreä
+    orange: Oranssi
+    pink: Vaaleanpunainen
   contrast:
     auto: Automaattinen
     high: Suuri
@@ -1519,6 +1680,7 @@ fi:
       action_taken: Tehty toimi
       appeal: Valitus
       appeal_approved: Tähän varoitukseen haettiin onnistuneesti muutosta, eikä se ole enää voimassa
+      appeal_handled_by: Valituksen käsitellyt
       appeal_rejected: Valitus on hylätty
       appeal_submitted_at: Valitus lähetetty
       appealed_msg: Valituksesi on lähetetty. Jos se hyväksytään, sinulle ilmoitetaan.
@@ -1700,7 +1862,9 @@ fi:
       invalid_csv_file: 'Epäkelpo CSV-tiedosto. Virhe: %{error}'
       invalid_json_file: 'Epäkelpo JSON-tiedosto. Virhe: %{error}'
       no_data: Tämä tiedosto ei sisällä dataa, joka vastaa annettua tuontityyppiä
-      over_rows_processing_limit: sisältää yli %{count} riviä
+      over_rows_processing_limit:
+        one: sisältää yli %{count} rivin
+        other: sisältää yli %{count} riviä
       status_not_found_warning: Jotkin suodattimesi piilottavat tietyt julkaisut, joita tämä palvelin ei tunne. Näitä julkaisuja ei suodateta automaattisesti, jos palvelin löytää ne myöhemmin.
       too_large: Tiedosto on liian suuri
     failures: Virheet
@@ -1851,7 +2015,9 @@ fi:
     incoming_migrations_html: Muuttaaksesi toisesta tilistä tähän, sinun täytyy ensin <a href="%{path}">luoda tilin alias</a>.
     moved_msg: Tilisi ohjaa nyt kohteeseen %{acct} ja seuraajiasi siirretään.
     not_redirecting: Tilisi ei ohjaa tällä hetkellä mihinkään muuhun tiliin.
-    on_cooldown: Olet siirtänyt tilisi äskettäin. Tämä toiminto tulee saataville uudelleen %{count} päivän kuluttua.
+    on_cooldown:
+      one: Olet siirtänyt tilisi äskettäin. Tämä toiminto tulee saataville uudelleen %{count} päivän kuluttua.
+      other: Olet siirtänyt tilisi äskettäin. Tämä toiminto tulee saataville uudelleen %{count} päivän kuluttua.
     past_migrations: Edelliset migraatiot
     proceed_with_move: Siirrä seuraajat
     redirected_msg: 'Tilisi uudelleenohjaa nyt kohteeseen: %{acct}.'
@@ -1956,6 +2122,8 @@ fi:
           trillion: bilj.
   otp_authentication:
     code_hint: Anna todennussovelluksen luoma koodi vahvistaaksesi
+    delete: Poista
+    delete_confirmation: Haluatko varmasti poistaa todennussovelluksesi kaksivaiheisen todennuksen menetelmistä?
     description_html: Jos otat <strong>kaksivaiheisen todennuksen</strong> käyttöön käyttämällä todennussovellusta, kirjautumiseen vaaditaan puhelin, jolla voidaan luoda kirjautumistunnuksia.
     enable: Ota käyttöön
     instructions_html: "<strong>Lue tämä QR-koodi puhelimen Google Authenticator- tai vastaavalla TOTP-sovelluksella</strong>. Sen jälkeen sovellus luo tunnuksia, joita tarvitset kun kirjaudut sisään."
@@ -2039,8 +2207,12 @@ fi:
       account: Julkiset julkaisut tililtä @%{acct}
       tag: 'Julkiset julkaisut aihetunnisteella #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Olet ylittänyt päivittäisen %{limit} ajastetun julkaisun rajan
-    over_total_limit: Olet ylittänyt %{limit} ajastetun julkaisun rajan
+    over_daily_limit:
+      one: Olet ylittänyt päivittäisen %{count} ajastetun julkaisun rajan
+      other: Olet ylittänyt päivittäisen %{count} ajastetun julkaisun rajan
+    over_total_limit:
+      one: Olet ylittänyt %{count} ajastetun julkaisun rajan
+      other: Olet ylittänyt %{count} ajastetun julkaisun rajan
     too_soon: päivämäärän on oltava tulevaisuudessa
   self_destruct:
     lead_html: Valitettavasti <strong>%{domain}</strong> sulkeutuu pysyvästi. Jos sinulla on siellä tili, et voi jatkaa sen käyttöä mutta voit yhä pyytää varmuuskopiota tiedoistasi.
@@ -2429,7 +2601,6 @@ fi:
     nickname_hint: Anna uuden suojausaivaimesi lempinimi
     not_enabled: Et ole vielä ottanut WebAuthn-ohjelmaa käyttöön
     not_supported: Tämä selain ei tue suojausavaimia
-    otp_required: Jos haluat käyttää suojausavaimia, ota ensin kaksivaiheinen todennus käyttöön.
     registered_on: Rekisteröity %{date}
   wrapstodon:
     description: Katso, kuinka %{name} käytti Mastodonia tänä vuonna!

@@ -23,10 +23,8 @@ fy:
     self_follow_error: It folgjen fan dyn eigen account is net tastien
   admin:
     account_actions:
-      action: Aksje útfiere
       already_silenced: Dizze account is al beheind.
       already_suspended: Dizze account is al opskort.
-      title: Moderaasjemaatregelen tsjin %{acct} nimme
     account_moderation_notes:
       create: Lit in opmerking efter
       created_msg: Oanmeitsjen fan opmerking foar moderatoaren slagge!
@@ -207,11 +205,9 @@ fy:
         disable_2fa_user: Twa-stapsferifikaasje útskeakelje
         disable_custom_emoji: Lokale emoji útskeakelje
         disable_relay: Relay útskeakelje
-        disable_sign_in_token_auth_user: Ferifikaasje mei in tagongskoade fia e-mail foar de brûker útskeakelje
         disable_user: Brûker útskeakelje
         enable_custom_emoji: Lokale emoji ynskeakelje
         enable_relay: Relay ynskeakelje
-        enable_sign_in_token_auth_user: Ferifikaasje mei in tagongskoade fia e-mail foar de brûker ynskeakelje
         enable_user: Brûker ynskeakelje
         memorialize_account: De account yn in Yn memoriam wizigje
         promote_user: Brûker promovearje
@@ -275,11 +271,9 @@ fy:
         disable_2fa_user_html: De fereaske twa-stapsferifikaasje foar %{target} is troch %{name} útskeakele
         disable_custom_emoji_html: Emoji %{target} is troch %{name} útskeakele
         disable_relay_html: "%{name} hat de relay %{target} útskeakele"
-        disable_sign_in_token_auth_user_html: "%{name} hat ferifikaasje mei in tagongskoade fia e-mail útskeakele foar %{target}"
         disable_user_html: Oanmelden foar %{target} is troch %{name} útskeakele
         enable_custom_emoji_html: Emoji %{target} is troch %{name} ynskeakele
         enable_relay_html: "%{name} hat de relay %{target} ynskeakele"
-        enable_sign_in_token_auth_user_html: "%{name} hat ferifikaasje mei in tagongskoade fia e-mail ynskeakele foar %{target}"
         enable_user_html: Oanmelden foar %{target} is troch %{name} ynskeakele
         memorialize_account_html: De account %{target} is troch %{name} yn in Yn memoriam wizige
         promote_user_html: Brûker %{target} is troch %{name} promovearre
@@ -509,8 +503,6 @@ fy:
           description: Jo hawwe in registraasje ûntfongen fan in FASP. Wegerje dizze as jo dit net oanfrege hawwe. Hawwe jo dit wol oanfrege, fergelykje dan soarchfuldich de namme en de fingerôfdruk fan de kaai eardat jo de registraasje befêstigje.
           reject: Wegerje
           title: FASP-registraasje befêstigje
-        save: Bewarje
-        select_capabilities: Mooglikheden selektearje
         sign_in: Oanmelde
         status: Status
         title: Fediverse Auxiliary Service Providers
@@ -634,9 +626,7 @@ fy:
       disable: Utskeakelje
       disabled: Utskeakele
       enable: Ynskeakelje
-      enable_hint: Ien kear ynskeakele giet jo server harren op alle iepenbiere berjochten fan dizze relayserver abonnearje en stjoert it de iepenbiere berjochten fan jo server nei de relayserver.
       enabled: Ynskeakele
-      inbox_url: Relay-URL
       pending: Wachtet op tastimming fan de relayserver
       save_and_enable: Bewarje en ynskeakelje
       setup: In ferbining mei in relayserver meitsje
@@ -655,11 +645,7 @@ fy:
       action_taken_by: Maatregel nommen troch
       actions:
         mark_as_sensitive_description_html: De media yn de rapportearre berjochten wurde markearre as gefoelich en der wurdt in oertrêding registrearre om takomstige oertrêdingen fan itselde account flugger ôfhannelje te kinnen.
-        other_description_html: Besjoch mear opsjes foar it kontrolearjen fan it gedrach fan en de kommunikaasje mei it rapportearre account.
         resolve_description_html: Der wurdt tsjin it rapportearre account gjin maatregel nommen, gjin oertrêding registrearre en de rapportaazje wurdt markearre as oplost.
-        silence_description_html: De account sil allinnich sichtber wêze foar dyjinge dy’t it al folgje of it hânmjittich opsykje, wêrtroch it berik earnstich beheind wurdt. Kin altyd weromdraaid wurde. Dit slút alle rapportaazjes oer dizze account.
-        suspend_description_html: De account en alle ynhâld sil net tagonklik wêze en úteinlik fuortsmiten wurde, en ynteraksje hjirmei sil net mooglik wêze. Binnen 30 dagen werom te draaien. Dit slút alle rapportaazjes oer dizze account.
-      actions_description_html: Beslis hokker maatregel nommen wurde moat om dizze rapportaazje op te lossen. Wannear’t jo in (straf)maatregel tsjin it rapportearre account nimme, kriget de account in e-mailmelding, behalve wannear’t de <strong>spam</strong>-kategory keazen is.
       actions_description_remote_html: Beslút hokker aksje nommen wurde moat om dizze rapportaazje ôf te hanneljen. Dit hat allinnich ynfloed op hoe’t <strong>jo</strong> server kommunisearret mei dizze eksterne account en omgiet mei de ynhâld.
       actions_no_posts: Dit rapport hat gjin byhearrende berjochten om fuort te smiten
       add_to_report: Mear oan de rapportaazje tafoegje
@@ -833,10 +819,8 @@ fy:
         title: Brûkers standert net troch sykmasinen yndeksearje litte
       discovery:
         follow_recommendations: Oanrekommandearre accounts
-        privacy: Privacy
         profile_directory: Profylmap
         public_timelines: Iepenbiere tiidlinen
-        publish_statistics: Statistiken publisearje
         title: Untdekke
         trends: Trends
       domain_blocks:
@@ -855,7 +839,6 @@ fy:
         warning_hint: Wy riede jo oan om ‘Goedkarring fereaske om registrearje te kinnen’ te brûken, útsein jo der wis fan binne dat jo moderaasjeteam spam en kweawollende registraasjes tidich ôfhannelje kin.
       security:
         authorized_fetch: Ferifikaasje fan fedearre servers fereaskje
-        authorized_fetch_hint: Ferifikaasje fereaskje fan federearre servers, makket in striktere hanthaving fan sawol brûkersnivo as server-levelblokken mooglik. Dit giet wol ten koste fan de prestaasjes, ferminderet it berik fan jo antwurden en kin kompatibiliteitsproblemen mei guon federearre services opleverje. Boppedat sil dit net foarkomme dat tawijde spilers jo iepenbiere artikelen en accounts ophelje.
         authorized_fetch_overridden_hint: Jo kinne op dit stuit dizze ynstelling net wizigje, omdat dizze oerskreaun is troch in omjouwingsfariabele.
         federation_authentication: Oftwongen federaasje-autentikaasje
       title: Serverynstellingen
@@ -917,50 +900,6 @@ fy:
       appeal_approved: Beswier yntsjinne
       appeal_pending: Beswier yn behanneling
       appeal_rejected: Beswier ôfwêzen
-    system_checks:
-      database_schema_check:
-        message_html: Der binne database migraasjes yn ôfwachting. Jo moatte dizze útfiere om der foar te soargjen dat de applikaasje wurkjen bliuwt sa as it heard
-      elasticsearch_analysis_index_mismatch:
-        message_html: Elasticsearch-yndeksanalysearynstellingen binne ferâldere. Fier <code>tootctl search deploy --only-mapping --only=%{value}</code> út
-      elasticsearch_health_red:
-        message_html: Elasticsearch-cluster is net sûn (reade status), sykfunksjes binne net beskikber
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch-cluster is net sûn (giele status), miskien wolle jo de reden ûndersykje
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch-yndekstawizingen binne ferâldere. Fier <code>tootctl search deploy --only=%{value}</code> út
-      elasticsearch_preset:
-        action: Dokumintaasje besjen
-        message_html: Jo Elasticsearch-cluster hat mear as ien node, mar Mastodon is net konfigurearre om se te brûken.
-      elasticsearch_preset_single_node:
-        action: Dokumintaasje besjen
-        message_html: Jo Elasticsearch-cluster hat mar ien node, <code>ES_PRESET</code> moat ynsteld wurde op <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Jo Elasticsearch-systeemyndeks is ferâldere fanwegen in ynstellingswiziging. Fier <code>tootctl search deploy --reset-chewy</code> út om it by te wurkjen.
-      elasticsearch_running_check:
-        message_html: Koe gjin ferbining meitsje mei Elasticsearch. Kontrolearje dat Elasticsearch útfierd wurdt of skeakelje full-text-sykjen út
-      elasticsearch_version_check:
-        message_html: 'Ynkompatibele Elasticsearch-ferzje: %{value}'
-        version_comparison: Jo brûke Elasticsearch %{running_version}, mar %{required_version} is fereaske
-      rules_check:
-        action: Serverregels beheare
-        message_html: Jo hawwe foar dizze server gjin regels opsteld.
-      sidekiq_process_check:
-        message_html: Der draait gjin Sidekiq-proses foar de wachtrige(n) %{value}. Kontrolearje jo Sidekiq-konfiguraasje
-      software_version_check:
-        action: Beskikbere fernijingen besjen
-        message_html: Der is in Mastodon-fernijing beskikber.
-      software_version_critical_check:
-        action: Beskikbere fernijingen besjen
-        message_html: Der is in kritike fernijing foar Mastodon beskikber. Wurkje sa gau as mooglik by.
-      software_version_patch_check:
-        action: Beskikbere fernijingen besjen
-        message_html: Der is in Mastodon-fernijing foar in bugfix beskikber.
-      upload_check_privacy_error:
-        action: Klik hjir foar mear ynformaasje
-        message_html: "<strong>Jo webserver is ferkeard konfigurearre. De privacy fan jo brûkers is yn gefaar.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Klik hjir foar mear ynformaasje
-        message_html: "<strong>Jo objektûnthâld is ferkeard konfigurearre. De privacy fan jo brûkers is yn gefaar.</strong>"
     tags:
       moderation:
         not_trendable: Net trendber
@@ -1035,7 +974,6 @@ fy:
           one: Dizze wike troch ien persoan dield
           other: Dizze wike troch %{count} persoanen dield
         title: Trending keppelingen
-        usage_comparison: Hjoed %{today} kear dield, fergelike mei %{yesterday} kear juster
       not_allowed_to_trend: Trending wurdt net tastien
       only_allowed: Allinnich goedkarre
       pending_review: Moat noch beoardiele wurde
@@ -1080,7 +1018,6 @@ fy:
         trendable: Kin net ûnder trends ferskine
         trending_rank: 'Trending #%{rank}'
         usable: Kin brûkt wurde
-        usage_comparison: Hjoed %{today} kear brûkt, fergelike mei %{yesterday} kear juster
         used_by_over_week:
           one: Dizze wike troch ien persoan brûkt
           other: Dizze wike troch %{count} persoanen brûkt
@@ -1108,9 +1045,6 @@ fy:
     warning_presets:
       add_new: Nije tafoegje
       delete: Fuortsmite
-      edit_preset: Foarynstelling foar warskôging bewurkje
-      empty: Jo hawwe noch gjin foarynstellingen foar warskôgingen tafoege.
-      title: Foarynstellingen foar warskôgingen
     webhooks:
       add_new: Einpunt tafoegje
       delete: Fuortsmite
@@ -1178,7 +1112,6 @@ fy:
     remove: Alias ûntkeppelje
   appearance:
     animations_and_accessibility: Animaasjes en tagonklikheid
-    discovery: Untdekke
     localization:
       body: Mastodon wurdt troch frijwilligers oerset.
       guide_link: https://crowdin.com/project/mastodon/fy
@@ -1473,7 +1406,6 @@ fy:
       empty: Leech CSV-bestân
       incompatible_type: Ynkompatibel mei it keazen ymporttype
       invalid_csv_file: 'Unjildich CSV-bestân. Flater: %{error}'
-      over_rows_processing_limit: befettet mear as %{count} rigen
       too_large: Bestân is te grut
     failures: Flaters
     imported: Ymportearre
@@ -1609,7 +1541,6 @@ fy:
     incoming_migrations_html: Om fan in oar account ôf nei dizze account te ferhúzjen, moatte jo earst <a href="%{path}">in accountalias oanmeitsje</a>.
     moved_msg: Jo account wurdt no nei %{acct} trochferwiisd en jo folgers wurde ferhuze.
     not_redirecting: Jo account wurdt op dit stuit net nei in oar account trochferwizen.
-    on_cooldown: Jo hawwe resint jo account ferhuze. Dizze mooglikheid is oer %{count} dagen wer beskikber.
     past_migrations: Foarige migraasjes
     proceed_with_move: Folgers ferhúzje
     redirected_msg: Jo account wurdt no trochferwizen nei %{acct}.
@@ -1758,8 +1689,6 @@ fy:
       account: Iepenbiere berjochten fan @%{acct}
       tag: 'Iepenbiere berjochten mei hashtag #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Jo binne oer de limyt fan %{limit} yn te plannen berjochten foar hjoed
-    over_total_limit: Jo binne oer de limyt fan %{limit} yn te plannen berjochten
     too_soon: datum moat yn de takomst lizze
   self_destruct:
     lead_html: Spitigernôch sil <strong>%{domain}</strong> permanint ôfslute. As jo dêr in account hiene, kinne jo dizze net mear brûke, mar jo kinne noch hieltyd in reservekopy fan jo gegevens opfreegje.
@@ -2092,5 +2021,4 @@ fy:
     nickname_hint: Fier de bynamme yn fan jo nije befeiligingskaai
     not_enabled: Jo hawwe WebAuthn noch net ynskeakele
     not_supported: Dizze browser stipet gjin befeiligingskaaien
-    otp_required: Om befeiligingskaaien brûke te kinnen, moatte jo earst twa-stapsferifikaasje ynskeakelje.
     registered_on: Registrearre op %{date}
