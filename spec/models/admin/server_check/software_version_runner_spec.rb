@@ -37,9 +37,9 @@ RSpec.describe Admin::ServerCheck::SoftwareVersionRunner do
         Fabricate(:software_update, version: '99.99.99', type: 'major', urgent: false)
       end
 
-      it { is_expected.to be_pending }
+      it 'is pending and sets the type to regular' do
+        expect(result).to be_pending
 
-      it 'sets the type to regular' do
         expect(result.data).to include(reason: :regular)
       end
     end
@@ -49,9 +49,9 @@ RSpec.describe Admin::ServerCheck::SoftwareVersionRunner do
         Fabricate(:software_update, version: '99.99.99', type: 'minor', urgent: true)
       end
 
-      it { is_expected.to be_pending }
+      it 'is pending and sets the type to urgent' do
+        expect(result).to be_pending
 
-      it 'sets the type to urgent' do
         expect(result.data).to include(reason: :urgent)
       end
     end
@@ -61,9 +61,9 @@ RSpec.describe Admin::ServerCheck::SoftwareVersionRunner do
         Fabricate(:software_update, version: '99.99.99', type: 'patch', urgent: true)
       end
 
-      it { is_expected.to be_pending }
+      it 'is pending and sets the type to urgent' do
+        expect(result).to be_pending
 
-      it 'sets the type to urgent' do
         expect(result.data).to include(reason: :urgent)
       end
     end
@@ -73,9 +73,9 @@ RSpec.describe Admin::ServerCheck::SoftwareVersionRunner do
         Fabricate(:software_update, version: '99.99.99', type: 'patch', urgent: false)
       end
 
-      it { is_expected.to be_pending }
+      it 'is pending and sets the type to patch' do
+        expect(result).to be_pending
 
-      it 'sets the type to patch' do
         expect(result.data).to include(reason: :patch)
       end
     end
