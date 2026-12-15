@@ -114,4 +114,17 @@
 
   /* HOMETOWN OVERRIDES */
   --color-hometown-main-col: var(--color-fairyfloss-purple-800);
+
+  /* fix toast notification contrast */
+  .notification-bar__content {
+    color: var(--color-text-primary);
+  }
+
+  .notification-bar__action {
+    color: var(--color-text-secondary);
+  }
+
+  .notification-bar__dismiss-button {
+    color: var(--color-text-secondary);
+  }
 }
