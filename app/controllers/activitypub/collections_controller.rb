@@ -34,7 +34,12 @@ class ActivityPub::CollectionsController < ActivityPub::BaseController
   def set_items
     case params[:id]
     when 'featured'
-      @items = for_signed_account { preload_collection(@account.pinned_statuses, Status) }
+      @items = for_signed_account do
+        statuses = @account.pinned_statuses
+        statuses = statuses.without_local_only if signed_request_account.nil? || !signed_request_account.local?
+
+        preload_collection(statuses, Status)
+      end
       @items = @items.map { |item| item.distributable? ? item : ActivityPub::TagManager.instance.uri_for(item) }
     when 'tags'
       @items = for_signed_account { @account.featured_tags }

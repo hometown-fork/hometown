@@ -22,6 +22,7 @@ class ActivityPub::QuoteAuthorizationsController < ActivityPub::BaseController
   def set_quote_authorization
     @quote = Quote.accepted.where(quoted_account: @account).find(params[:id])
     return not_found unless @quote.status.present? && @quote.quoted_status.present?
+    return not_found if (signed_request_account.nil? || !signed_request_account.local?) && @quote.status.local_only?
 
     authorize @quote.quoted_status, :show?
   rescue ActiveRecord::RecordNotFound, Mastodon::NotPermittedError

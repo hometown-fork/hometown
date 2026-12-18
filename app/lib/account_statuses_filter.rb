@@ -60,7 +60,11 @@ class AccountStatusesFilter
 
     scope.merge!(filtered_reblogs_scope) if reblogs_may_occur?
 
-    scope
+    if current_account.local?
+      scope
+    else
+      scope.without_local_only
+    end
   end
 
   def visibility_scope(scope)
