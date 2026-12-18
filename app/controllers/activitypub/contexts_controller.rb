@@ -32,6 +32,7 @@ class ActivityPub::ContextsController < ActivityPub::BaseController
 
   def set_items
     @items = @conversation.statuses.distributable_visibility.paginate_by_min_id(DESCENDANTS_LIMIT, params[:min_id])
+    @items = @items.without_local_only if signed_request_account.nil? || !signed_request_account.local?
   end
 
   def context_presenter

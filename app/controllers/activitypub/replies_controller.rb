@@ -25,6 +25,8 @@ class ActivityPub::RepliesController < ActivityPub::BaseController
   def set_status
     @status = @account.statuses.find(params[:status_id])
     authorize @status, :show?
+
+    not_found if (signed_request_account.nil? || !signed_request_account.local?) && @status.local_only?
   rescue ActiveRecord::RecordNotFound, Mastodon::NotPermittedError
     not_found
   end
@@ -33,6 +35,7 @@ class ActivityPub::RepliesController < ActivityPub::BaseController
     @replies = only_other_accounts? ? Status.where.not(account_id: @account.id).joins(:account).merge(Account.without_suspended) : @account.statuses
     @replies = @replies.distributable_visibility.where(in_reply_to_id: @status.id)
     @replies = @replies.paginate_by_min_id(DESCENDANTS_LIMIT, params[:min_id])
+    @replies = @replies.without_local_only if signed_request_account.nil? || !signed_request_account.local?
   end
 
   def replies_collection_presenter
