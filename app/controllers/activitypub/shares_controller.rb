@@ -22,6 +22,8 @@ class ActivityPub::SharesController < ActivityPub::BaseController
   def set_status
     @status = @account.statuses.find(params[:status_id])
     authorize @status, :show?
+
+    not_found if (signed_request_account.nil? || !signed_request_account.local?) && @status.local_only?
   rescue ActiveRecord::RecordNotFound, Mastodon::NotPermittedError
     not_found
   end

@@ -9,7 +9,7 @@ module Status::Visibility
          suffix: :visibility,
          validate: true
 
-    scope :distributable_visibility, -> { where(visibility: %i(public unlisted)) }
+    scope :distributable_visibility, -> { where(visibility: %i(public unlisted)).without_local_only }
     scope :list_eligible_visibility, -> { where(visibility: %i(public unlisted private)) }
     scope :not_direct_visibility, -> { where.not(visibility: :direct) }
 
