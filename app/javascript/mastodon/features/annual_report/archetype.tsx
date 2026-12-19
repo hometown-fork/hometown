@@ -22,7 +22,7 @@ import type {
 import { wrapstodonSettings } from '@/mastodon/settings';
 
 import styles from './index.module.scss';
-import { ShareButton } from './share_button';
+import { ShareReportButton } from './share_button';
 
 export const archetypeNames = defineMessages<ArchetypeData>({
   booster: {
@@ -211,14 +211,14 @@ export const Archetype: React.FC<{
         </p>
       </div>
       {!isRevealed && (
-        <Button onClick={reveal}>
+        <Button onClick={reveal} variant='solid' color='accent'>
           <FormattedMessage
             id='annual_report.summary.archetype.reveal'
             defaultMessage='Reveal my archetype'
           />
         </Button>
       )}
-      {isRevealed && isSelfView && <ShareButton report={report} />}
+      {isRevealed && isSelfView && <ShareReportButton report={report} />}
     </div>
   );
 };

@@ -2,6 +2,7 @@ import { List, Map } from 'immutable';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { useToggle } from '@/mastodon/hooks/useToggle';
 import {
   accountFactoryImmutable,
   cardFactoryAPI,
@@ -12,6 +13,7 @@ import {
 } from '@/testing/factories';
 
 import { StatusAttachments } from './attachments';
+import { StatusContext } from './hooks';
 import type { AttachmentArgs } from './testing';
 import { attachmentArgTypes, attachmentFactory } from './testing';
 
@@ -25,10 +27,13 @@ interface StatusAttachmentsStoryProps extends AttachmentArgs {
 const meta = {
   title: 'Components/Status/StatusAttachments',
   render() {
+    const [visible, { onToggle }] = useToggle();
     return (
-      <div style={{ width: 'min(600px, 80vw)' }}>
-        <StatusAttachments statusId='1' contextType='home' />
-      </div>
+      <StatusContext.Provider
+        value={{ filterMediaDisabled: visible, onFilterMediaToggle: onToggle }}
+      >
+        <StatusAttachments statusId='1' />
+      </StatusContext.Provider>
     );
   },
   args: {
@@ -138,6 +143,13 @@ const meta = {
       };
     },
   },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 'min(600px, 80vw)' }}>
+        <Story />
+      </div>
+    ),
+  ],
 } as Meta<StatusAttachmentsStoryProps>;
 
 export default meta;

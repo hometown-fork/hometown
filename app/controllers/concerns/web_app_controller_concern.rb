@@ -27,10 +27,7 @@ module WebAppControllerConcern
   end
 
   def redirect_unauthenticated_to_permalinks!
-    return if user_signed_in? && current_account.moved_to_account_id.nil?
-
-    permalink_redirector = PermalinkRedirector.new(request.original_fullpath)
-    return if permalink_redirector.redirect_path.blank?
+    return if (user_signed_in? && current_account.moved_to_account_id.nil?) || permalink_redirector.redirect_path.blank?
 
     expires_in(15.seconds, public: true, stale_while_revalidate: 30.seconds, stale_if_error: 1.day) unless user_signed_in?
 
@@ -40,7 +37,7 @@ module WebAppControllerConcern
       end
 
       format.json do
-        redirect_to(permalink_redirector.redirect_uri, allow_other_host: true)
+        redirect_to(permalink_redirector.redirect_uri, allow_other_host: permalink_redirector.object.present?)
       end
     end
   end
@@ -71,5 +68,9 @@ module WebAppControllerConcern
 
   def set_referer_header
     response.set_header('Referrer-Policy', Setting.allow_referrer_origin ? 'strict-origin-when-cross-origin' : 'same-origin')
+  end
+
+  def permalink_redirector
+    @permalink_redirector ||= PermalinkRedirector.new(request.original_fullpath)
   end
 end

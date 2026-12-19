@@ -63,6 +63,10 @@ eu:
         prompt_html: "%{client_name}-(e)k zure kontura sartzeko baimena nahi du. <strong>Eskaera hau onartu, iturri hori ezagutu eta harengan konfiantza baduzu</strong>"
         review_permissions: Berrikusi baimenak
         title: Baimena behar da
+      require_reauth:
+        log_out_and_continue: Amaitu saioa eta jarraitu
+        prompt_html: Une honetan <strong>%{handle}</strong> gisa hasi duzu saioa, baina jarraitzeko saioa amaitu beharko duzu.
+        title: Berriz autentifikatu behar da
       show:
         title: Kopiatu baimen kode hau eta itsatsi aplikazioan.
     authorized_applications:

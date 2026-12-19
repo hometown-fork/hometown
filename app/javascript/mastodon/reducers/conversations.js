@@ -62,10 +62,6 @@ const expandNormalizedConversations = (state, conversations, next, isLoadingRece
         list = list.concat(items);
 
         return list.sortBy(x => x.get('last_status'), (a, b) => {
-          if(a === null || b === null) {
-            return -1;
-          }
-
           return compareId(a, b) * -1;
         });
       });
@@ -83,6 +79,7 @@ const filterConversations = (state, accountIds) => {
   return state.update('items', list => list.filterNot(item => item.get('accounts').some(accountId => accountIds.includes(accountId))));
 };
 
+/** @type {import('@reduxjs/toolkit').Reducer<typeof initialState>} */
 export default function conversations(state = initialState, action) {
   switch (action.type) {
   case CONVERSATIONS_FETCH_REQUEST:

@@ -63,36 +63,38 @@ export const selectUnreadNotificationGroupsCount = createSelector(
     selectPendingNotificationGroups,
   ],
   (notificationMarker, groups, pendingGroups) => {
+    function filterRelevantNotifications(
+      group: NotificationGap | NotificationGroup,
+    ) {
+      return (
+        group.type !== 'gap' &&
+        group.page_max_id &&
+        compareId(group.page_max_id, notificationMarker) > 0
+      );
+    }
+
     return (
-      groups.filter(
-        (group) =>
-          group.type !== 'gap' &&
-          group.page_max_id &&
-          compareId(group.page_max_id, notificationMarker) > 0,
-      ).length +
-      pendingGroups.filter(
-        (group) =>
-          group.type !== 'gap' &&
-          group.page_max_id &&
-          compareId(group.page_max_id, notificationMarker) > 0,
-      ).length
+      groups.filter(filterRelevantNotifications).length +
+      pendingGroups.filter(filterRelevantNotifications).length
     );
   },
 );
 
 // Whether there is any unread notification according to the user-facing state
-export const selectAnyPendingNotification = createSelector(
+export const selectPendingNotificationsCount = createSelector(
   [
     (s: RootState) => s.notificationGroups.readMarkerId,
     selectNotificationGroups,
   ],
   (notificationMarker, groups) => {
-    return groups.some(
-      (group) =>
-        group.type !== 'gap' &&
-        group.page_max_id &&
-        compareId(group.page_max_id, notificationMarker) > 0,
-    );
+    return groups
+      .map(
+        (group) =>
+          group.type !== 'gap' &&
+          group.page_max_id &&
+          compareId(group.page_max_id, notificationMarker) > 0,
+      )
+      .filter(Boolean).length;
   },
 );
 

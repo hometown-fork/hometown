@@ -29,10 +29,8 @@ nn:
     self_follow_error: Du kan ikkje fylgja deg sjølv
   admin:
     account_actions:
-      action: Utfør
       already_silenced: Denne kontoen har allereie vorte avgrensa.
       already_suspended: Denne kontoen er allereie sperra.
-      title: Utfør moderatorhandling på %{acct}
     account_moderation_notes:
       create: Legg igjen merknad
       created_msg: Moderatormerknad er laga!
@@ -72,6 +70,10 @@ nn:
       disable_sign_in_token_auth: Slå av e-post-token-autentisering
       disable_two_factor_authentication: Slå av 2FA
       disabled: Inaktiv
+      discoverable:
+        disabled: Forfattaren har ikkje valt å kunna bli oppdaga
+        enabled: Forfattaren har valt å kunna bli oppdaga
+        title: Synleg
       display_name: Synleg namn
       domain: Domene
       edit: Rediger
@@ -81,6 +83,12 @@ nn:
       enable_sign_in_token_auth: Slå på e-post-token-autentisering
       enabled: Aktivert
       enabled_msg: Gjenaktiverte %{username} sin konto
+      follow_recommendations:
+        allowed: Tillate
+        suppress: Demp fylgjeforslag
+        suppressed: Dempa
+        title: Fylgjeforslag
+        unsuppress: Nullstill fylgjeforslag
       followers: Fylgjarar
       follows: Fylgje
       header: Overskrift
@@ -126,6 +134,7 @@ nn:
       push_subscription_expires: PuSH-abonnent utløper
       redownload: Last inn profil på nytt
       redownloaded_msg: Oppdaterte %{username} sin profil frå opphavstenar
+      registration_app: Registreringsapp
       reject: Avvis
       rejected_msg: Avviste %{username} sin registreringssøknad
       remote_suspension_irreversible: Data for denne kontoen har blitt sletta for alltid.
@@ -165,6 +174,12 @@ nn:
       suspension_irreversible: Data frå denne kontoen har blitt ikkje-reverserbart sletta. Du kan oppheve suspenderinga av kontoen for å bruke den, men det vil ikkje gjenopprette alle data den tidligare har hatt.
       suspension_reversible_hint_html: Kontoen har vorte stengd, og data vil bli fullstendig fjerna den %{date}. Fram til då kandu gjenoppretta kontoen utan negative konsekvensar. Om du ynskjer å fjerna kontodata no, kan du gjera det nedanfor.
       title: Kontoar
+      trends:
+        allow: Tillat
+        allowed: Tillate
+        disallow: Ikkje tillat
+        disallowed: Ikkje tillate
+        title: Populære innlegg
       unblock_email: Avblokker e-postadresse
       unblocked_email_msg: Avblokkerte %{username} si e-postadresse
       unconfirmed_email: E-post utan stadfesting
@@ -217,11 +232,9 @@ nn:
         disable_2fa_user: Skruv av 2FA
         disable_custom_emoji: Skruv av tilpassa emoji
         disable_relay: Skru av reléet
-        disable_sign_in_token_auth_user: Slå av e-post-token-autentisering for brukar
         disable_user: Skruv av brukar
         enable_custom_emoji: Skruv på tilpassa emoji
         enable_relay: Skru på reléet
-        enable_sign_in_token_auth_user: Slå på e-post-token-autentisering for brukar
         enable_user: Skruv på brukar
         memorialize_account: Opprett minnekonto
         promote_user: Forfrem brukar
@@ -286,11 +299,9 @@ nn:
         disable_2fa_user_html: "%{name} tok vekk krav om tofaktorautentisering for brukaren %{target}"
         disable_custom_emoji_html: "%{name} deaktiverte emojien %{target}"
         disable_relay_html: "%{name} skrudde av reléet %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} deaktiverte e-post-token-autentisering for %{target}"
         disable_user_html: "%{name} slo av innlogging for brukaren %{target}"
         enable_custom_emoji_html: "%{name} aktiverte emojien %{target}"
         enable_relay_html: "%{name} skrudde på reléet %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktiverte e-post-token-autentisering for %{target}"
         enable_user_html: "%{name} aktiverte innlogging for brukaren %{target}"
         listable_tag_html: kan bli føreslege
         memorialize_account_html: "%{name} endret %{target}s konto til en minneside"
@@ -625,8 +636,6 @@ nn:
           description: Du har fått ei registrering frå ein tenesteleverandør. Avslå registreringa viss du ikkje sette i gang dette. Viss du sette i gang registreringa, må du samanlikna namnet og nøkkelavtrykket nøye før du stadfestar registreringa.
           reject: Avslå
           title: Stadfest registrering via tenestetilbydar
-        save: Lagre
-        select_capabilities: Vel eigenskapar
         sign_in: Logg inn
         status: Status
         title: Tilleggstenesteleverandørar for allheimen
@@ -752,9 +761,7 @@ nn:
       disable: Slå av
       disabled: Slege av
       enable: Slå på
-      enable_hint: Når dette har blitt skrudd på, vil tjeneren din abonnere på alle offentlige tuter fra denne overgangen, og vil begynne å sende denne tjenerens offentlige tuter til den.
       enabled: Skrudd på
-      inbox_url: Overførings-URL
       pending: Avventer overgangens godkjenning
       save_and_enable: Lagre og slå på
       setup: Sett opp en overgangsforbindelse
@@ -774,11 +781,7 @@ nn:
       actions:
         delete_description_html: Dei rapporterte innlegga og/eller samlingane vil bli sletta, og det vil bli lagra ein merknad slik at du kan handla raskare ved framtidige regelbrot frå same person.
         mark_as_sensitive_description_html: Mediene i dei rapporterte innlegga vil verte markerte som ømtolege, og ein merknad vil verte lagra for å hjelpe deg å eskalera ved framtidige regelbrot frå same konto.
-        other_description_html: Sjå fleire alternativ når det gjeld kontroll av kontoåtferd og tilpassing av kommunikasjonen til den rapporterte kontoen.
         resolve_description_html: Ingen handling utføres mot den rapporterte kontoen, ingen advarsel gis, og rapporten lukkes.
-        silence_description_html: Profilen vil berre vera synleg for dei som allereie fylgjer han eller søkjer han opp manuelt, noko som gjev profilen mykje mindre rekkjevidd. Du kan oppheva stenginga seinare. Dette avsluttar alle rapportar om brukarkontoen.
-        suspend_description_html: Brukarkontoen og alt innhaldet vil bli utilgjengeleg og til slutt sletta, og det vil vera uråd å samhandla med brukaren. Du kan angra dette innan 30 dagar. Dette avsluttar alle rapportar om kontoen.
-      actions_description_html: Avgjer kva som skal gjerast med denne rapporteringa. Dersom du utfører straffetiltak mot den rapporterte kontoen, vil dei motta ein e-post – så sant du ikkje har valt kategorien <strong>Spam</strong>.
       actions_description_remote_html: Avgjer kva du vil gjera for å løysa denne rapporten. Dette påverkar berre korleis tenaren <strong>din</strong> kommuniserer med kontoen på ein annan tenar, og korleis tenaren din handterer innhald derifrå.
       actions_no_posts: Denne rapporten har ingen tilknytte innlegg å sletta
       add_to_report: Legg til i rapporten
@@ -965,10 +968,8 @@ nn:
       discovery:
         follow_recommendations: Fylgjeforslag
         preamble: Å framheva interessant innhald er viktig for å ta imot nye brukarar som ikkje nødvendigvis kjenner nokon på Mastodon. Kontroller korleis oppdagingsfunksjonane på tenaren din fungerer.
-        privacy: Personvern
         profile_directory: Profilkatalog
         public_timelines: Offentlege tidsliner
-        publish_statistics: Publiser statistikk
         title: Oppdaging
         trends: Populært
         wrapstodon: Mastodon-året
@@ -1004,7 +1005,6 @@ nn:
         warning_hint: Me rår til at du bruker "Godkjenning krevst for å registrera seg" viss du ikkje er sikker på at moderatorane kan handtera søppel og illmeinte registreringar kvikt.
       security:
         authorized_fetch: Krev autentisering frå fødererte tenarar
-        authorized_fetch_hint: Krav om autentisering frå fødererte tenarar gjer det mogleg med strengare handheving av blokkering, både på brukar- og tenar-nivå. Likevel, dette har ein kostnad når det gjeld yting, reduserer rekkevidda til svara dine og kan medføra kompabilitetsproblem med enkelte fødererte tenester. Dette vil heller ikkje hindra dei som verkeleg vil i å henta dei offentlege innlegga eller kontoane dine.
         authorized_fetch_overridden_hint: Du kan ikkje endre denne innstillinga no, fordi den er overstyrt av ein miljøvariabel.
         federation_authentication: Krav om autentisering ved føderering
       title: Tenarinstillingar
@@ -1073,50 +1073,6 @@ nn:
       appeal_approved: Anka
       appeal_pending: Klage behandles
       appeal_rejected: Anken er avvist
-    system_checks:
-      database_schema_check:
-        message_html: Det venter på databaseoverføringer. Vennligst kjør disse for å sikre at applikasjonen oppfører seg som forventet
-      elasticsearch_analysis_index_mismatch:
-        message_html: Indeksanalyseinnstillingane til Elasticsearch er utdaterte. Køyr <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Elasticsearch-klynga er usunn (raud status), og søkjefunksjonane er utilgjengelege
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch-klyna er usunn (gul status), så du bør undersøkja kvifor
-      elasticsearch_index_mismatch:
-        message_html: Indekskarta for Elasticsearch er utdaterte. Køyr <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Sjå dokumentasjonen
-        message_html: Elasticsearch-klynga di har meir enn ein node, men Mastodon er ikkje sett opp til å bruka dei.
-      elasticsearch_preset_single_node:
-        action: Sjå dokumentasjonen
-        message_html: Elasticsearch-klynga di har berre ein node. <code>ES_PRESET</code> bør vera <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Elasticsearch-systemindeksen er utdatert på grunn av ei endra innstilling. Køyr <code>tootctl search deploy --reset-chewy</code> for å oppdatera indeksen.
-      elasticsearch_running_check:
-        message_html: Kunne ikke koble til Elasticsearch. Kontroller at den kjører, eller deaktiver fulltekstsøk
-      elasticsearch_version_check:
-        message_html: 'Inkompatibel Elasticsearch-versjon: %{value}'
-        version_comparison: Elasticsearch %{running_version} kjører mens %{required_version} er påkrevd
-      rules_check:
-        action: Handter tenarreglar
-        message_html: Du har ikkje laga reglar for denne tenaren.
-      sidekiq_process_check:
-        message_html: Ingen Sidekiq-prosess kjører for %{value} køen(e). Vennligst se gjennom Sidekiq-konfigurasjonen din
-      software_version_check:
-        action: Sjå tilgjengelege oppdateringar
-        message_html: Ei Mastodon-oppdatering er tilgjengeleg.
-      software_version_critical_check:
-        action: Sjå tilgjengelege oppdateringar
-        message_html: Ei kritisk oppdatering til Mastodon er tilgjengeleg. Oppdater så snart som mogleg.
-      software_version_patch_check:
-        action: Sjå tilgjengelege oppdateringar
-        message_html: Ei feilretting for Mastodon er tilgjengeleg.
-      upload_check_privacy_error:
-        action: Sjekk her for meir informasjon
-        message_html: "<strong>Vevtenaren din er sett opp feil. Personvernet til brukarane din er i fare.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Sjekk her for meir informasjon
-        message_html: "<strong>Objektlagringa di er sett opp feil. Personvernet til brukarane dine er i fare.</strong>"
     tags:
       moderation:
         not_trendable: Kan ikkje bli populær
@@ -1191,7 +1147,6 @@ nn:
           one: Delt av %{count} person i løpet av den siste uken
           other: Delt av %{count} personer i løpet av den siste uken
         title: Populære lenkjer
-        usage_comparison: Delt %{today} ganger i dag, sammenlignet med %{yesterday} i går
       not_allowed_to_trend: Har ikkje lov å trenda
       only_allowed: Kun tillatne
       pending_review: Avventer gjennomgang
@@ -1236,7 +1191,6 @@ nn:
         trendable: Kan vises under trender
         trending_rank: 'Trender #%{rank}'
         usable: Kan brukes
-        usage_comparison: Brukt %{today} ganger i dag, sammenlignet med %{yesterday} i går
         used_by_over_week:
           one: Brukt av én person i løpet av den seneste uken
           other: Brukt av %{count} personer i løpet av den seneste uken
@@ -1265,9 +1219,6 @@ nn:
     warning_presets:
       add_new: Legg til ny
       delete: Slett
-      edit_preset: Endr åtvaringsoppsett
-      empty: Du har ikke definert noen forhåndsinnstillinger for advarsler enda.
-      title: Førehandsinnstillingar for varsel
     webhooks:
       add_new: Legg til endepunkt
       delete: Slett
@@ -1347,7 +1298,6 @@ nn:
     animations_and_accessibility: Animasjonar og tilgjengelegheit
     boosting_preferences: Innstillingar for framheving
     boosting_preferences_info_html: "<strong>Tips:</strong> Å trykkja <kbd>Shift</kbd> + <kbd>klikk</kbd> på %{icon} framhev-ikonet vil framheva innlegget uansett innstillingar."
-    discovery: Oppdaging
     localization:
       body: Mastodon er omsett av friviljuge.
       guide_link: https://crowdin.com/project/mastodon
@@ -1692,7 +1642,6 @@ nn:
       incompatible_type: Ikkje kompatibel med importtypen du valde
       invalid_csv_file: 'Ugyldig CSV-fil. Feil: %{error}'
       invalid_json_file: 'Ugyldig JSON-fil. Feil: %{error}'
-      over_rows_processing_limit: inneholder flere enn %{count} rader
       status_not_found_warning: Nokre av filtra dine gøymer visse innlegg som denne tenaren ikkje kjenner til. Desse innlegga blir ikkje gøymde automatisk viss dei blir oppdaga av tenaren din seinare.
       too_large: Fila er for stor
     failures: Feil
@@ -1843,7 +1792,6 @@ nn:
     incoming_migrations_html: For å flytta frå ein annnan konto til denne må du fyrst <a href="%{path}">laga eit kallenamn til kontoen</a>.
     moved_msg: Kontoen din vidaresender no til %{acct}, og fylgjarane dine blir flytte over dit.
     not_redirecting: Kontoen din omdirigeres ikke til noen andre kontoer for øyeblikket.
-    on_cooldown: Du har nylig overført kontoen din. Denne funksjonen blir tilgjengelig igjen om %{count} dager.
     past_migrations: Tidlegare vandringar
     proceed_with_move: Flytt fylgjarar
     redirected_msg: Kontoen din omdirigerer no til %{acct}.
@@ -2031,8 +1979,6 @@ nn:
       account: Offentlige innlegg fra @%{acct}
       tag: 'Offentlige innlegg merket med #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Du har overskredet grensen på %{limit} planlagte tuter for den dagen
-    over_total_limit: Du har overskredet grensen på %{limit} planlagte tuter
     too_soon: datoen må vera i framtida
   self_destruct:
     lead_html: Diverre stengjer <strong>%{domain}</strong> dørene for godt. Viss du hadde ein brukarkonto der, vil du ikkje kunna halda fram å bruka han, men du kan få ut ein tryggingskopi av dataa dine.
@@ -2412,7 +2358,6 @@ nn:
     nickname_hint: Skriv inn kallenavnet til din nye sikkerhetsnøkkel
     not_enabled: Du har ikke aktivert WebAuthn ennå
     not_supported: Denne nettleseren støtter ikke sikkerhetsnøkler
-    otp_required: For å bruke sikkerhetsnøkler, må du først aktivere to-faktor autentisering.
     registered_on: Registrert den %{date}
   wrapstodon:
     description: Sjå korleis %{name} brukte Mastodon i år!
