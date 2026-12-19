@@ -29,7 +29,7 @@ module Mastodon
     end
 
     def hometown_version
-      'hometown-1.3.2'
+      'hometown-1.3.3'
     end
 
     def to_a
