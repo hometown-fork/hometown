@@ -1,35 +1,23 @@
 import { useCallback } from 'react';
 import type { FC } from 'react';
 
-import { defineMessages, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 
-import { followAccount } from '@/mastodon/actions/accounts';
+import { directCompose } from '@/mastodon/actions/compose';
+import { openModal } from '@/mastodon/actions/modal';
+import { useBreakpoint } from '@/mastodon/features/ui/hooks/useBreakpoint';
 import { useAccount } from '@/mastodon/hooks/useAccount';
+import { useFollowReference } from '@/mastodon/hooks/useFollowReference';
 import { getAccountHidden } from '@/mastodon/selectors/accounts';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
-import NotificationsIcon from '@/material-icons/400-24px/notifications.svg?react';
-import NotificationsActiveIcon from '@/material-icons/400-24px/notifications_active-fill.svg?react';
-import ShareIcon from '@/material-icons/400-24px/share.svg?react';
 
+import type { ButtonProps } from '../button';
+import { Button } from '../button';
 import { CopyIconButton } from '../copy_button';
 import { FollowButton } from '../follow_button';
-import { IconButton } from '../icon_button';
 
 import { AccountMenu } from './menu';
 import classes from './styles.module.scss';
-
-const messages = defineMessages({
-  enableNotifications: {
-    id: 'account.enable_notifications',
-    defaultMessage: 'Notify me when @{name} posts',
-  },
-  disableNotifications: {
-    id: 'account.disable_notifications',
-    defaultMessage: 'Stop notifying me when @{name} posts',
-  },
-  share: { id: 'account.share', defaultMessage: "Share @{name}'s profile" },
-  copy: { id: 'account.copy', defaultMessage: 'Copy link to profile' },
-});
 
 interface AccountButtonsProps {
   accountId: string;
@@ -46,92 +34,98 @@ export const AccountButtons: FC<AccountButtonsProps> = ({
 }) => {
   const hidden = useAppSelector((state) => getAccountHidden(state, accountId));
   const me = useAppSelector((state) => state.meta.get('me') as string);
+  const isMobile = useBreakpoint('openable');
+  const buttonSize = isMobile ? 'md' : 'sm';
 
   return (
     <div className={className}>
       {!hidden && (
-        <AccountButtonsOther accountId={accountId} noShare={noShare} />
+        <AccountButtonsOther
+          accountId={accountId}
+          noShare={noShare}
+          size={buttonSize}
+        />
       )}
-      {(accountId !== me || forceMenu) && <AccountMenu accountId={accountId} />}
+      {(accountId !== me || forceMenu) && (
+        <AccountMenu accountId={accountId} size={buttonSize} />
+      )}
     </div>
   );
 };
 
 const AccountButtonsOther: FC<
-  Pick<AccountButtonsProps, 'accountId' | 'noShare'>
-> = ({ accountId, noShare }) => {
-  const intl = useIntl();
+  Pick<AccountButtonsProps, 'accountId' | 'noShare'> & Pick<ButtonProps, 'size'>
+> = ({ accountId, noShare, size = 'sm' }) => {
   const account = useAccount(accountId);
   const relationship = useAppSelector((state) =>
     state.relationships.get(accountId),
   );
 
   const dispatch = useAppDispatch();
-  const handleNotifyToggle = useCallback(() => {
+
+  const sendDirectMessage = useCallback(() => {
     if (account) {
-      // @ts-expect-error this action is not typed yet
-      dispatch(followAccount(account.id, { notify: !relationship?.notifying }));
+      dispatch(directCompose(account));
     }
-  }, [dispatch, account, relationship]);
-  const accountUrl = account?.url;
-  const handleShare = useCallback(() => {
-    if (accountUrl) {
-      void navigator.share({
-        url: accountUrl,
-      });
+  }, [dispatch, account]);
+
+  const confirmUnfollow = useCallback(() => {
+    if (account) {
+      dispatch(
+        openModal({ modalType: 'CONFIRM_UNFOLLOW', modalProps: { account } }),
+      );
     }
-  }, [accountUrl]);
+  }, [dispatch, account]);
+
+  const reference = useFollowReference('profile');
 
   if (!account) {
     return null;
   }
 
   const isMovedAndUnfollowedAccount = account.moved && !relationship?.following;
-  const isFollowing = relationship?.requested || relationship?.following;
+  const isFollowing = relationship?.following;
 
   return (
     <>
-      {!isMovedAndUnfollowedAccount && (
+      {!isFollowing && !isMovedAndUnfollowedAccount && (
         <FollowButton
           accountId={accountId}
           className={classes.followButton}
+          withUnmute={false}
+          size={size}
           labelLength='long'
+          reference={reference}
         />
       )}
       {isFollowing && (
-        <IconButton
-          icon={relationship.notifying ? 'bell' : 'bell-o'}
-          iconComponent={
-            relationship.notifying ? NotificationsActiveIcon : NotificationsIcon
-          }
-          active={relationship.notifying}
-          title={intl.formatMessage(
-            relationship.notifying
-              ? messages.disableNotifications
-              : messages.enableNotifications,
-            { name: account.username },
-          )}
-          onClick={handleNotifyToggle}
-        />
+        <>
+          <Button
+            size={size}
+            variant='solid'
+            color='accent'
+            onClick={sendDirectMessage}
+            className={classes.followButton}
+          >
+            <FormattedMessage
+              id='account.menu.message'
+              defaultMessage='Message'
+              description='Message refers to a direct message. For languages where this is confusing, "chat" or "direct message" can be used.'
+            />
+          </Button>
+          <Button size={size} onClick={confirmUnfollow}>
+            <FormattedMessage id='account.unfollow' defaultMessage='Unfollow' />
+          </Button>
+        </>
       )}
-      {!noShare &&
-        ('share' in navigator ? (
-          <IconButton
-            className='optional'
-            icon=''
-            iconComponent={ShareIcon}
-            title={intl.formatMessage(messages.share, {
-              name: account.username,
-            })}
-            onClick={handleShare}
+      {!noShare && (
+        <CopyIconButton value={account.url} size={size}>
+          <FormattedMessage
+            id='account.copy'
+            defaultMessage='Copy link to profile'
           />
-        ) : (
-          <CopyIconButton
-            className='optional'
-            title={intl.formatMessage(messages.copy)}
-            value={account.url}
-          />
-        ))}
+        </CopyIconButton>
+      )}
     </>
   );
 };

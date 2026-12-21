@@ -13,6 +13,11 @@ class ContentSecurityPolicy
     [assets_host, cdn_host_value, paperclip_root_url].concat(extra_media_hosts).compact
   end
 
+  # In the admin area we might need signed URLs that use this domain
+  def admin_media_hosts
+    [s3_endpoint_url].compact
+  end
+
   def sso_host
     return unless ENV['ONE_CLICK_SSO_LOGIN'] == 'true' && ENV['OMNIAUTH_ONLY'] == 'true' && Devise.omniauth_providers.length == 1
 
@@ -22,7 +27,7 @@ class ContentSecurityPolicy
       when :cas
         provider.cas_url
       when :saml
-        provider.options[:idp_sso_target_url]
+        provider.options[:idp_sso_service_url]
       when :openid_connect
         provider.options.dig(:client_options, :authorization_endpoint) || OpenIDConnect::Discovery::Provider::Config.discover!(provider.options[:issuer]).authorization_endpoint
       end
@@ -74,6 +79,10 @@ class ContentSecurityPolicy
 
   def s3_hostname_host
     host_to_url ENV.fetch('S3_HOSTNAME', nil)
+  end
+
+  def s3_endpoint_url
+    ENV.fetch('S3_ENDPOINT', nil)
   end
 
   def swift_object_url

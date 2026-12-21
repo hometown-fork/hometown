@@ -1,5 +1,6 @@
 import type { CompactEmoji } from 'emojibase';
-import { http, HttpResponse } from 'msw';
+import type { UnhandledFrameHandle } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 import { action } from 'storybook/actions';
 
 import type { MediaAttachmentType } from '@/mastodon/api_types/media_attachments';
@@ -97,6 +98,22 @@ export const mockHandlers = {
 
     return HttpResponse.arrayBuffer(await media.arrayBuffer());
   }),
+  followRequestsData: http.get('/api/v1/follow_requests', () => {
+    action('fetching follow request data')();
+    return HttpResponse.json([]);
+  }),
+  listsData: http.get('/api/v1/lists', () => {
+    action('fetching lists data')();
+    return HttpResponse.json([]);
+  }),
+  followedTagsData: http.get('/api/v1/followed_tags', () => {
+    action('fetching followed tags data')();
+    return HttpResponse.json([]);
+  }),
+  accountData: http.get('/api/v1/accounts/:id', () => {
+    action('fetching account data')();
+    return HttpResponse.json({});
+  }),
   emojiCustomData: http.get('/api/v1/custom_emojis', () => {
     action('fetching custom emoji data')();
     return HttpResponse.json([customEmojiFactory()]);
@@ -122,10 +139,17 @@ export const mockHandlers = {
   ),
 };
 
-export const unhandledRequestHandler = ({ url }: Request) => {
-  const { pathname } = new URL(url);
+export const unhandledFrameHandler: Exclude<UnhandledFrameHandle, string> = ({
+  frame,
+}) => {
+  if (frame.protocol !== 'http') {
+    return;
+  }
+
+  const { request } = frame.data as { request: Request };
+  const { pathname } = new URL(request.url);
   if (pathname.startsWith('/api/v1/')) {
-    action(`unhandled request to ${pathname}`)(url);
+    action(`unhandled request to ${pathname}`)(request.url);
     console.warn(
       `Unhandled request to ${pathname}. Please add a handler for this request in your storybook configuration.`,
     );

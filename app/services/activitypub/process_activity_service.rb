@@ -51,26 +51,40 @@ class ActivityPub::ProcessActivityService < BaseService
       # If Linked Data Signature verification failed, throw away the signature
       # as other parts of the code use its presence as an indication of whether
       # to forward the activity (don't throw away compaction though, it is still useful)
-      @json = @json.without('signature') if @account.nil?
+      if @account.nil?
+        @json = @json.without('signature')
 
-      # TODO: in the future, we might extend our forwarding rules to allow activities with
-      # FEP-8b32 Object Integrity Proofs to be forwarded.
-      # This would require keeping the original JSON around and changing forwarding logic in
-      # a few places. This is not worth it right now since FEP-8b32 is not widely supported,
-      # but could be worth doing in the future.
-      @account ||= actor_from_verified_object_integrity_proof(original_json)
+        # Removing the signature is safe for FEP-8b32 Object Integrity Proofs as per
+        # https://codeberg.org/fediverse/fep/src/branch/main/fep/8b32/fep-8b32.md#backward-compatibility
+        original_json = original_json.without('signature')
+      else
+        @options[:forwardable_json] = @json
+      end
+
+      # Regardless of Linked-Data verification, verify FEP-8b32 Object Integrity Proofs in order
+      # to forward them.
+      verify_object_integrity_proof(original_json).tap do |verification_result|
+        next if verification_result.nil?
+
+        # Keep the original JSON around (potentially without `signing_account`) to be forwarded
+        # without breaking FEP-8b32 verification
+        @options[:forwardable_json] = original_json
+
+        # If the activity was already verified using Linked-Data Signatures, prefer that.
+        if @account.nil?
+          @account = verification_result.actor
+
+          # What we have verified is not necessarily the compacted JSON-LD from earlier,
+          # if things were added on; the underlying verification algorithm may actually
+          # verify a subset of the JSON, so use what it actually verified
+          @json = verification_result.verified_document
+        end
+      end
+    elsif original_json['signature'] || original_json['proof']
+      @options[:forwardable_json] = original_json
     end
 
     return if !@account.is_a?(Account) || different_actor? || suspended_actor? || @account.local?
-
-    if @json['signature'].present?
-      # We have verified the signature, but in the compaction step above, might
-      # have introduced incompatibilities with other servers that do not
-      # normalize the JSON-LD documents (for instance, previous Mastodon
-      # versions), so skip redistribution if we can't get a safe document.
-      patch_for_forwarding!(original_json, @json)
-      @json.delete('signature') unless safe_for_forwarding?(original_json, @json)
-    end
 
     activity = ActivityPub::Activity.factory(@json, @account, **@options)
     activity&.perform
@@ -102,11 +116,11 @@ class ActivityPub::ProcessActivityService < BaseService
     nil
   end
 
-  def actor_from_verified_object_integrity_proof(original_json)
+  def verify_object_integrity_proof(original_json)
     return unless original_json['proof'].present? && original_json['actor'] == @json['actor']
-    return if domain_not_allowed?(@json['proof']['verificationMethod'])
+    return if domain_not_allowed?(original_json['proof']['verificationMethod'])
 
     # Verification is done on the original JSON without a signature
-    ActivityPub::ObjectIntegrityProof.new(original_json.without('signature')).verify_actor!
+    ActivityPub::ObjectIntegrityProof.new(original_json.without('signature')).verify!
   end
 end

@@ -23,10 +23,8 @@ ia:
     self_follow_error: Sequer tu proprie conto non es permittite
   admin:
     account_actions:
-      action: Exequer action
       already_silenced: Iste conto jam ha essite limitate.
       already_suspended: Iste conto jam ha essite suspendite.
-      title: Exequer action de moderation sur %{acct}
     account_moderation_notes:
       create: Lassar un nota
       created_msg: Nota de moderation create con successo!
@@ -207,11 +205,9 @@ ia:
         disable_2fa_user: Disactivar A2F
         disable_custom_emoji: Disactivar emoji personalisate
         disable_relay: Disactivar repetitor
-        disable_sign_in_token_auth_user: Disactivar le authentication per token de e-mail pro le usator
         disable_user: Disactivar le usator
         enable_custom_emoji: Activar emoji personalisate
         enable_relay: Activar repetitor
-        enable_sign_in_token_auth_user: Activar le authentication per token de e-mail pro le usator
         enable_user: Activar le usator
         memorialize_account: Converter conto in memorial
         promote_user: Promover usator
@@ -275,11 +271,9 @@ ia:
         disable_2fa_user_html: "%{name} disactivava le authentication a duo factores pro le usator %{target}"
         disable_custom_emoji_html: "%{name} disactivava le emoji %{target}"
         disable_relay_html: "%{name} ha disactivate le repetitor %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} disactivava le authentication per token de e-mail pro %{target}"
         disable_user_html: "%{name} disactivava le apertura de session pro le usator %{target}"
         enable_custom_emoji_html: "%{name} activava le emoji %{target}"
         enable_relay_html: "%{name} ha activate le repetitor %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} activava le authentication per token de e-mail pro %{target}"
         enable_user_html: "%{name} activava le apertura de session pro le usator %{target}"
         memorialize_account_html: "%{name} converteva le conto de %{target} in un pagina commemorative"
         promote_user_html: "%{name} promoveva le usator %{target}"
@@ -509,8 +503,6 @@ ia:
           description: Tu ha recipite un registration de un FSAF. Rejecta lo si tu non lo ha initiate. Si tu lo ha initiate, compara attentemente le nomine e le dactylogramma del clave ante de confirmar le registration.
           reject: Rejectar
           title: Confirmar registration FSAF
-        save: Salvar
-        select_capabilities: Selige capacitates
         sign_in: Aperir session
         status: Stato
         title: Fornitores de Servicios Auxiliar del Fediverso
@@ -634,9 +626,7 @@ ia:
       disable: Disactivar
       disabled: Disactivate
       enable: Activar
-      enable_hint: Un vice activate, tu servitor se inscribera a tote le messages public de iste repetitor, e comenciara a inviar le messages public de iste servitor a illo.
       enabled: Activate
-      inbox_url: URL del repetitor
       pending: Attende le approbation del repetitor
       save_and_enable: Salvar e activar
       setup: Crear un connexion con un repetitor
@@ -655,11 +645,7 @@ ia:
       action_taken_by: Mesura prendite per
       actions:
         mark_as_sensitive_description_html: Le files multimedial in le messages reportate essera marcate como sensibile e un sanction essera registrate pro adjutar te a prender mesuras adequate in caso de futur infractiones committite desde le mesme conto.
-        other_description_html: Vider plus optiones pro controlar le comportamento del conto e personalisar le communication al conto signalate.
         resolve_description_html: Necun mesura essera prendite contra le conto denunciate, necun sanction registrate, e le reporto essera claudite.
-        silence_description_html: Iste conto essera visibile solmente a qui ja lo seque o manualmente lo cerca, limitante gravemente su portata. Pote sempre esser revertite. Claude tote le reportos contra iste conto.
-        suspend_description_html: Le conto e tote su contento essera inaccessibile e finalmente delite, e interager con illo essera impossibile. Reversibile intra 30 dies. Claude tote le reportos contra iste conto.
-      actions_description_html: Decider que mesuras prender pro resolver iste reporto. Si tu prende un mesura punitive contra le conto reportate, un aviso email les sera inviate, salvo quando le categoria <strong>Spam</strong> es seligite.
       actions_description_remote_html: Decide qual mesura prender pro resolver iste reporto. Isto affectara solmente le maniera in que <strong>tu</strong> servitor communica con iste conto remote e gere su contento.
       actions_no_posts: Iste reporto non ha alcun message associate a deler
       add_to_report: Adder plus al reporto
@@ -836,10 +822,8 @@ ia:
       discovery:
         follow_recommendations: Recommendationes de contos a sequer
         preamble: Presentar contento interessante es essential pro attraher e retener nove usatores qui pote non cognoscer alcun persona sur Mastodon. Controla como varie optiones de discoperta functiona sur tu servitor.
-        privacy: Confidentialitate
         profile_directory: Directorio de profilos
         public_timelines: Chronologias public
-        publish_statistics: Publicar statisticas
         title: Discoperta
         trends: Tendentias
       domain_blocks:
@@ -863,7 +847,6 @@ ia:
         warning_hint: Nos recommenda usar “Approbation necessari pro le inscription” si tu non es secur que tu equipa de moderation pote tractar spam e inscriptiones malevolente in tempore utile.
       security:
         authorized_fetch: Require authentication ab servitores federate
-        authorized_fetch_hint: Requirer authentication de servitores federate permitte un application plus stricte de blocadas a nivello de usator e de servitor. Nonobstante, isto diminue le prestationes del servitor, reduce le portata de tu responsas e pote introducer problemas de compatibilitate con certe servicios federate. In plus, isto non impedira le actores dedicate a recuperar tu messages public e tu contos.
         authorized_fetch_overridden_hint: Tu actualmente non pote cambiar iste parametro perque illo es supplantate per un variabile de ambiente.
         federation_authentication: Application del authentication de federation
       title: Parametros de servitor
@@ -927,50 +910,6 @@ ia:
       appeal_approved: Appello facite
       appeal_pending: Appello pendente
       appeal_rejected: Appello rejectate
-    system_checks:
-      database_schema_check:
-        message_html: Il ha migrationes de base de datos pendente. Per favor exeque los pro assecurar que le application se comporta como expectate
-      elasticsearch_analysis_index_mismatch:
-        message_html: Le parametros del analysator del indice de Elasticsearch es obsolete. Executa <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Le aggregation Elasticsearch es malsan (stato rubie), le functiones de recerca es indisponibile
-      elasticsearch_health_yellow:
-        message_html: Le aggregation Elasticsearch es malsan (stato jalne), tu poterea voler investigar le ration
-      elasticsearch_index_mismatch:
-        message_html: Le mappas de indice Elasticsearch es obsolete. Per favor exeque <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Vide documentation
-        message_html: Tu aggregation Elasticsearch ha plus que un nodo, ma Mastodon non es configurate a usar los.
-      elasticsearch_preset_single_node:
-        action: Vide documentation
-        message_html: Tu aggregation Elasticsearch ha un sol nodo, <code>ES_PRESET</code> deberea esser mittite a <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Le indexation de tu systema Elasticsearch es obsolete a causa de un cambio de parametro. Per favor exeque <code>tootctl search deploy --reset-chewy</code> pro actualisar lo.
-      elasticsearch_running_check:
-        message_html: Impossibile connecter se a Elasticsearch. Verifica que illo es active, o disactiva le recerca a plen texto
-      elasticsearch_version_check:
-        message_html: 'Version de Elasticsearch incompatibile: %{value}'
-        version_comparison: Elasticsearch %{running_version} es active, ma %{required_version} es requirite
-      rules_check:
-        action: Gerer le regulas del servitor
-        message_html: Tu non ha definite alcun regula de servitor.
-      sidekiq_process_check:
-        message_html: Necun processo Sidekiq es active pro le cauda(s) %{value}. Per favor verifica tu configuration de Sidekiq
-      software_version_check:
-        action: Vider le actualisationes disponibile
-        message_html: Un actualisation de Mastodon es disponibile.
-      software_version_critical_check:
-        action: Vider le actualisationes disponibile
-        message_html: Un actualisation critic de Mastodon es disponibile. Per favor actualisa lo le plus tosto possibile.
-      software_version_patch_check:
-        action: Vider le actualisationes disponibile
-        message_html: Un actualisation de remedio de bug pro Mastodon es disponibile.
-      upload_check_privacy_error:
-        action: Consulta hic pro plus information
-        message_html: "<strong>Tu servitor web es mal configurate. Le confidentialitate de tu usatores es in risco.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Consulta hic pro plus information
-        message_html: "<strong>Tu immagazinage de objectos es mal configurate. Le confidentialitate de tu usatores es in risco.</strong>"
     tags:
       moderation:
         not_trendable: Non pro tendentia
@@ -1045,7 +984,6 @@ ia:
           one: Compartite per un persona le septimana passate
           other: Compartite per %{count} personas le septimana passate
         title: Ligamines in tendentia
-        usage_comparison: Compartite %{today} vices hodie, in comparation con le %{yesterday} de heri
       not_allowed_to_trend: Non autorisate a apparer in tendentias
       only_allowed: Solo permittites
       pending_review: Attende revision
@@ -1090,7 +1028,6 @@ ia:
         trendable: Pote apparer sub tendentias
         trending_rank: 'Tendentia #%{rank}'
         usable: Pote esser usate
-        usage_comparison: Usate %{today} vices hodie, in comparation con le %{yesterday} de heri
         used_by_over_week:
           one: Usate per un persona in le ultime septimana
           other: Usate per %{count} personas in le ultime septimana
@@ -1118,9 +1055,6 @@ ia:
     warning_presets:
       add_new: Adder nove
       delete: Deler
-      edit_preset: Rediger aviso predefinite
-      empty: Tu non ha ancora definite alcun avisos predefinite.
-      title: Predefinitiones de avisos
     webhooks:
       add_new: Adder puncto final
       delete: Deler
@@ -1191,7 +1125,6 @@ ia:
     animations_and_accessibility: Animationes e accessibilitate
     boosting_preferences: Preferentias de impulso
     boosting_preferences_info_html: "<strong>Consilio:</strong> Independentemente del parametros, <kbd>Shift</kbd> + <kbd>clic</kbd> sur le icone %{icon} “Impulsar” impulsara immediatemente."
-    discovery: Discoperta
     localization:
       body: Mastodon es traducite per voluntarios.
       guide_link: https://crowdin.com/project/mastodon/ia
@@ -1486,7 +1419,6 @@ ia:
       empty: File CSV vacue
       incompatible_type: Incompatibile con le typo de importation seligite
       invalid_csv_file: 'File CSV non valide. Error: %{error}'
-      over_rows_processing_limit: contine plus de %{count} lineas
       too_large: Le file es troppo grande
     failures: Fallimentos
     imported: Importate
@@ -1629,7 +1561,6 @@ ia:
     incoming_migrations_html: Pro migrar de un altere conto a iste, primo tu debe <a href="%{path}">crear un alias de conto</a>.
     moved_msg: Tu conto es ora redirigite a %{acct} e le transferentia de tu sequitores es in curso.
     not_redirecting: Tu conto actualmente non es redirigite a un altere conto.
-    on_cooldown: Tu ha recentemente migrate tu conto. Iste function essera disponibile de novo in %{count} dies.
     past_migrations: Migrationes passate
     proceed_with_move: Transferer sequitores
     redirected_msg: Tu conto es ora redirigite a %{acct}.
@@ -1785,8 +1716,6 @@ ia:
       account: Messages public de @%{acct}
       tag: 'Messages public con hashtag #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Tu ha excedite le limite de %{limit} messages programmate pro hodie
-    over_total_limit: Tu ha excedite le limite de %{limit} messages programmate
     too_soon: le data debe esser in le futuro
   self_destruct:
     lead_html: Infortunatemente, <strong>%{domain}</strong> tosto claudera permanentemente. Si tu habeva un conto illac, tu non potera continuar a usar lo, ma tu pote ancora requestar un copia de tu datos.
@@ -2136,5 +2065,4 @@ ia:
     nickname_hint: Insere le pseudonymo de tu nove clave de securitate
     not_enabled: Tu ancora non ha activate WebAuthn
     not_supported: Iste navigator non supporta claves de securitate
-    otp_required: Pro usar le claves de securitate activa prime le authentication de duo factores.
     registered_on: Inscribite le %{date}
