@@ -81,3 +81,9 @@
     font-style: italic;
   }
 }
+
+// fix "caution tape" border when composing CW/CN
+.compose-form .spoiler-input .spoiler-input__border {
+  background: none;
+  background-color: var(--color-border-primary);
+}
